@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from .backtest import run_backtest
 from .diagnostics import build_diagnostics
 from .errors import ServiceTimeout, ToolProblem
-from .models import AgentSession, DISCLAIMER
+from .models import AgentSession, DISCLAIMER, StrategySpec
 from .moex_client import MOEXClient
 from .news import NewsClient
 from .strategy_parser import formalize_strategy
@@ -40,6 +40,7 @@ class ToolRuntime:
     news: NewsClient
     cache_only: bool = False
     request_text: Optional[str] = None
+    revised_strategy: Optional[StrategySpec] = None
 
 
 @dataclass
@@ -57,6 +58,8 @@ class ToolContract:
 
 def formalize_tool(args: FormalizeArgs, runtime: ToolRuntime) -> Dict[str, Any]:
     spec, assumptions = formalize_strategy(runtime.request_text or args.text)
+    if runtime.revised_strategy is not None:
+        spec = runtime.revised_strategy
     runtime.session.strategy = spec
     runtime.session.assumptions = assumptions
     return {
@@ -234,7 +237,11 @@ class ToolExecutor:
         started = time.monotonic()
         contract = self.contracts.get(name)
         if contract is None:
-            return ToolProblem("unknown_tool", f"Неизвестный инструмент: {name}", "Выбери инструмент из tools/list").as_dict()
+            result = ToolProblem(
+                "unknown_tool", f"Неизвестный инструмент: {name}", "Выбери инструмент из tools/list",
+            ).as_dict()
+            self._log("tool_error", step, tool=name, error=result["error"], will_retry=False)
+            return result
         try:
             args = contract.args_model.model_validate(raw_args)
         except ValidationError as exc:
