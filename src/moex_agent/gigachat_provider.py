@@ -18,6 +18,8 @@ class GigaChatProvider:
         self.model = config.get('model', 'GigaChat')
         self.url = config.get('base_url', 'https://api.giga.chat/v1/chat/completions')
         self.scope = config.get('scope', 'GIGACHAT_API_PERS')
+        self.timeout = config.get("model_timeout_seconds", 45)
+        self.token_limit = {"max_tokens": config["model_max_tokens"]} if "model_max_tokens" in config else {}
         self.http = requests.Session()
         bundle = config.get("ca_bundle_file")
         if bundle:
@@ -34,7 +36,7 @@ class GigaChatProvider:
         attempts = 2
         for attempt in range(1, attempts + 1):
             try:
-                response = getattr(self.http, method)(url, timeout=45, **kwargs)
+                response = getattr(self.http, method)(url, timeout=self.timeout, **kwargs)
                 response.raise_for_status()
                 return response
             except requests.exceptions.SSLError:
@@ -114,7 +116,7 @@ class GigaChatProvider:
             headers={'Authorization': 'Bearer ' + self._access_token()},
             json={'model': self.model, 'messages': native,
                   'functions': [tool['function'] for tool in tools],
-                  'function_call': 'auto', 'stream': False},
+                  'function_call': 'auto', 'stream': False, **self.token_limit},
         )
         try:
             message = payload['choices'][0]['message']

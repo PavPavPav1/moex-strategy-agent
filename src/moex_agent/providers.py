@@ -70,6 +70,8 @@ class OpenAICompatibleProvider:
         self.base_url = config["base_url"]
         self.model = config["model"]
         self.temperature = float(config.get("temperature", 0))
+        self.timeout = config.get("model_timeout_seconds", 45)
+        self.token_limit = {"max_tokens": config["model_max_tokens"]} if "model_max_tokens" in config else {}
         self.api_key = os.environ.get(config.get("api_key_env", "LLM_API_KEY"), "")
         if not self.api_key:
             raise ProviderError(f"Не задана переменная {config.get('api_key_env', 'LLM_API_KEY')}")
@@ -87,8 +89,9 @@ class OpenAICompatibleProvider:
                     "tool_choice": "auto",
                     "temperature": self.temperature,
                     "stream": False,
+                    **self.token_limit,
                 },
-                timeout=45,
+                timeout=self.timeout,
             )
             response.raise_for_status()
             message = response.json()["choices"][0]["message"]

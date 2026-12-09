@@ -3,7 +3,7 @@ import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 from .agent import StrategyAgent
 from .models import AgentSession
@@ -83,10 +83,10 @@ def _show_tool_event(event: str, fields: Dict[str, Any], session: AgentSession, 
         print("\n".join(lines), flush=True)
 
 
-def _build_agent(args: argparse.Namespace) -> StrategyAgent:
+def _build_agent(args: argparse.Namespace, *, quiet: bool = False, config_overrides: Optional[Dict[str, Any]] = None) -> StrategyAgent:
     config_path = Path(args.config).resolve()
     root = _project_root(config_path)
-    config = _load_config(config_path)
+    config = {**_load_config(config_path), **(config_overrides or {})}
     cache_only = bool(args.cache_only or config.get("cache_only"))
     if getattr(args, "online", False):
         cache_only = False
@@ -103,7 +103,9 @@ def _build_agent(args: argparse.Namespace) -> StrategyAgent:
     if not rss_path.is_absolute():
         rss_path = root / rss_path
     sources = json.loads(rss_path.read_text(encoding="utf-8"))
-    news = NewsClient(sources=sources, snapshot_path=data_dir / "news_snapshot.json")
+    news_snapshot = config.get("news_snapshot_file")
+    snapshot_path = root / news_snapshot if news_snapshot else data_dir / "news_snapshot.json"
+    news = NewsClient(sources=sources, snapshot_path=snapshot_path)
     runtime = ToolRuntime(session=session, moex=moex, news=news, cache_only=cache_only)
     executor = ToolExecutor(
         runtime=runtime,
@@ -115,7 +117,7 @@ def _build_agent(args: argparse.Namespace) -> StrategyAgent:
     text = DEMO_STRATEGY if args.command == "demo" else args.text
     def show(event: str, fields: Dict[str, Any]) -> None:
         _show_tool_event(event, fields, session, config.get("news_enabled", True))
-    return StrategyAgent(config=config, executor=executor, user_text=text, event_handler=show)
+    return StrategyAgent(config=config, executor=executor, user_text=text, event_handler=None if quiet else show)
 
 
 def main() -> None:
