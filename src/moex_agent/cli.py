@@ -1,3 +1,4 @@
+from .rules import label
 import argparse
 import json
 import sys
@@ -6,6 +7,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 from .agent import StrategyAgent
+from .providers import ProviderError
 from .models import AgentSession
 from .moex_client import MOEXClient
 from .news import NewsClient
@@ -56,7 +58,7 @@ def _show_tool_event(event: str, fields: Dict[str, Any], session: AgentSession, 
         lines = [f"  ✓ {tool}: успешно"]
         if tool == "formalize_strategy" and session.strategy:
             spec = session.strategy
-            lines += [f"  {spec.ticker} · {spec.date_from} — {spec.date_to} · SMA {spec.fast_window}/{spec.slow_window}",
+            lines += [f"  {spec.ticker} · {spec.date_from} — {spec.date_to} · {label(spec.model_dump())}",
                       f"  Капитал: {spec.initial_capital_rub:,.2f} ₽ · комиссия: {spec.fee_bps:g} б.п."]
             lines += ["  Допущение: " + item for item in session.assumptions]
         elif tool == "backtest_moex_strategy" and session.result:
@@ -95,10 +97,12 @@ def _build_agent(args: argparse.Namespace, *, quiet: bool = False, config_overri
         output = (Path.cwd() / output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     session = AgentSession(run_dir=output)
-    data_dir = Path(config["data_dir"])
+    data_dir = Path(getattr(args, "data_dir", None) or config["data_dir"])
     if not data_dir.is_absolute():
         data_dir = root / data_dir
     moex = MOEXClient(data_dir=data_dir, timeout_seconds=int(config.get("moex_timeout_seconds", 30)), cache_only=cache_only)
+    if config.get("moex_ca_bundle"):
+        moex.http.verify = str(root / config["moex_ca_bundle"])
     rss_path = Path(config["rss_sources_file"])
     if not rss_path.is_absolute():
         rss_path = root / rss_path
@@ -121,20 +125,21 @@ def _build_agent(args: argparse.Namespace, *, quiet: bool = False, config_overri
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="MOEX Strategy Agent — исследовательский бэктест SMA-стратегий")
-    parser.add_argument("--config", default="config/agent.json")
+    parser = argparse.ArgumentParser(description="MOEX Strategy Agent — исследовательский бэктест стратегий")
+    parser.add_argument("--config", default="config/gigachat.json")
     subparsers = parser.add_subparsers(dest="command", required=True)
     demo = subparsers.add_parser("demo", help="Воспроизводимое демо SBER")
     demo.add_argument("--cache-only", action="store_true", help="Не обращаться к сети")
     demo.add_argument("--online", action="store_true", help="Обновить данные из MOEX ISS и RSS")
     demo.add_argument("--output")
+    demo.add_argument("--data-dir", type=Path, help="Отдельный каталог котировок и снимка новостей")
     demo.add_argument("--fault", action="append", default=[], help="Смодировать сбой, например backtest_moex_strategy=timeout")
     run = subparsers.add_parser("run", help="Запустить стратегию на естественном языке")
     run.add_argument("text")
     run.add_argument("--cache-only", action="store_true")
     run.add_argument("--output")
     run.add_argument("--fault", action="append", default=[])
-    contracts = subparsers.add_parser("contracts", help="Показать контракты трёх инструментов")
+    contracts = subparsers.add_parser("contracts", help="Показать контракты семи инструментов")
     contracts.add_argument("--save", action="store_true", help="Сохранить docs/tool_contracts.json")
     args = parser.parse_args()
     try:
@@ -177,9 +182,10 @@ def main() -> None:
                 for tool, outcome in outcomes:
                     print(f"- {tool}: {outcome}")
         print(f"\nЖурнал запуска: {trace_path}")
-        if agent.executor.runtime.session.result is None:
+        print(f"Трассировка решений: {trace_path.with_name('trace.html')}")
+        if not (agent.executor.runtime.session.result or agent.executor.runtime.session.walk_forward) or agent.status not in {"completed", "completed_with_warnings"}:
             raise SystemExit(1)
-    except (OSError, ValueError, KeyError) as exc:
+    except (OSError, ValueError, KeyError, ProviderError) as exc:
         print(f"Ошибка запуска: {exc}", file=sys.stderr)
         raise SystemExit(2)
 

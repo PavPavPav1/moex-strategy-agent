@@ -1,0 +1,2467 @@
+{
+  "strategy": {
+    "ticker": "SBER",
+    "date_from": "2024-01-01",
+    "date_to": "2025-12-31",
+    "rules": null,
+    "fast_window": 20,
+    "slow_window": 50,
+    "initial_capital_rub": 1000000.0,
+    "fee_bps": 5.0,
+    "interval": 24
+  },
+  "settings": {
+    "train": 252,
+    "test": 63,
+    "objective": "return"
+  },
+  "candidate_count": 9,
+  "folds": [
+    {
+      "train_from": "2024-01-03",
+      "train_to": "2024-12-25",
+      "test_from": "2024-12-26",
+      "test_to": "2025-03-27",
+      "sessions": 63,
+      "params": {
+        "SMA(20)": 15,
+        "SMA(50)": 50
+      },
+      "train_score": -3.4343,
+      "candidates": [
+        {
+          "params": {
+            "SMA(20)": 20,
+            "SMA(50)": 50
+          },
+          "score": -5.4334,
+          "trades": 2,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 20,
+            "SMA(50)": 38
+          },
+          "score": -8.2103,
+          "trades": 3,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 20,
+            "SMA(50)": 62
+          },
+          "score": -5.3358,
+          "trades": 1,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 15,
+            "SMA(50)": 50
+          },
+          "score": -3.4343,
+          "trades": 1,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 15,
+            "SMA(50)": 38
+          },
+          "score": -7.2489,
+          "trades": 3,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 15,
+            "SMA(50)": 62
+          },
+          "score": -5.3358,
+          "trades": 1,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 25,
+            "SMA(50)": 50
+          },
+          "score": -8.6175,
+          "trades": 2,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 25,
+            "SMA(50)": 38
+          },
+          "score": -7.4132,
+          "trades": 3,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 25,
+            "SMA(50)": 62
+          },
+          "score": -5.3358,
+          "trades": 1,
+          "eligible": true
+        }
+      ],
+      "oos_pct": 14.9067
+    },
+    {
+      "train_from": "2024-04-03",
+      "train_to": "2025-03-27",
+      "test_from": "2025-03-28",
+      "test_to": "2025-06-27",
+      "sessions": 63,
+      "params": {
+        "SMA(20)": 15,
+        "SMA(50)": 50
+      },
+      "train_score": 3.195,
+      "candidates": [
+        {
+          "params": {
+            "SMA(20)": 20,
+            "SMA(50)": 50
+          },
+          "score": 0.081,
+          "trades": 3,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 20,
+            "SMA(50)": 38
+          },
+          "score": -4.1973,
+          "trades": 4,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 20,
+            "SMA(50)": 62
+          },
+          "score": -0.0478,
+          "trades": 2,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 15,
+            "SMA(50)": 50
+          },
+          "score": 3.195,
+          "trades": 2,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 15,
+            "SMA(50)": 38
+          },
+          "score": -1.6154,
+          "trades": 4,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 15,
+            "SMA(50)": 62
+          },
+          "score": -1.1839,
+          "trades": 2,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 25,
+            "SMA(50)": 50
+          },
+          "score": -2.1737,
+          "trades": 3,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 25,
+            "SMA(50)": 38
+          },
+          "score": -2.2571,
+          "trades": 4,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 25,
+            "SMA(50)": 62
+          },
+          "score": -2.1515,
+          "trades": 2,
+          "eligible": true
+        }
+      ],
+      "oos_pct": -4.035
+    },
+    {
+      "train_from": "2024-07-03",
+      "train_to": "2025-06-27",
+      "test_from": "2025-06-30",
+      "test_to": "2025-09-24",
+      "sessions": 63,
+      "params": {
+        "SMA(20)": 20,
+        "SMA(50)": 62
+      },
+      "train_score": 13.5563,
+      "candidates": [
+        {
+          "params": {
+            "SMA(20)": 20,
+            "SMA(50)": 50
+          },
+          "score": 6.6637,
+          "trades": 3,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 20,
+            "SMA(50)": 38
+          },
+          "score": 4.2793,
+          "trades": 3,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 20,
+            "SMA(50)": 62
+          },
+          "score": 13.5563,
+          "trades": 2,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 15,
+            "SMA(50)": 50
+          },
+          "score": 10.2151,
+          "trades": 2,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 15,
+            "SMA(50)": 38
+          },
+          "score": 3.173,
+          "trades": 3,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 15,
+            "SMA(50)": 62
+          },
+          "score": 10.7281,
+          "trades": 2,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 25,
+            "SMA(50)": 50
+          },
+          "score": 6.1085,
+          "trades": 3,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 25,
+            "SMA(50)": 38
+          },
+          "score": 1.293,
+          "trades": 4,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 25,
+            "SMA(50)": 62
+          },
+          "score": 12.7639,
+          "trades": 2,
+          "eligible": true
+        }
+      ],
+      "oos_pct": 0.8159
+    },
+    {
+      "train_from": "2024-09-30",
+      "train_to": "2025-09-24",
+      "test_from": "2025-09-25",
+      "test_to": "2025-12-22",
+      "sessions": 63,
+      "params": {
+        "SMA(20)": 20,
+        "SMA(50)": 62
+      },
+      "train_score": 14.54,
+      "candidates": [
+        {
+          "params": {
+            "SMA(20)": 20,
+            "SMA(50)": 50
+          },
+          "score": 4.4216,
+          "trades": 3,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 20,
+            "SMA(50)": 38
+          },
+          "score": 2.245,
+          "trades": 3,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 20,
+            "SMA(50)": 62
+          },
+          "score": 14.54,
+          "trades": 3,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 15,
+            "SMA(50)": 50
+          },
+          "score": 5.1029,
+          "trades": 3,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 15,
+            "SMA(50)": 38
+          },
+          "score": 1.768,
+          "trades": 3,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 15,
+            "SMA(50)": 62
+          },
+          "score": 4.547,
+          "trades": 3,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 25,
+            "SMA(50)": 50
+          },
+          "score": 7.1635,
+          "trades": 3,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 25,
+            "SMA(50)": 38
+          },
+          "score": 3.845,
+          "trades": 4,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 25,
+            "SMA(50)": 62
+          },
+          "score": 9.7987,
+          "trades": 3,
+          "eligible": true
+        }
+      ],
+      "oos_pct": -2.7544
+    },
+    {
+      "train_from": "2024-12-26",
+      "train_to": "2025-12-22",
+      "test_from": "2025-12-23",
+      "test_to": "2025-12-30",
+      "sessions": 6,
+      "params": {
+        "SMA(20)": 20,
+        "SMA(50)": 62
+      },
+      "train_score": -4.4153,
+      "candidates": [
+        {
+          "params": {
+            "SMA(20)": 20,
+            "SMA(50)": 50
+          },
+          "score": -11.6298,
+          "trades": 5,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 20,
+            "SMA(50)": 38
+          },
+          "score": -10.01,
+          "trades": 4,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 20,
+            "SMA(50)": 62
+          },
+          "score": -4.4153,
+          "trades": 4,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 15,
+            "SMA(50)": 50
+          },
+          "score": -10.235,
+          "trades": 4,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 15,
+            "SMA(50)": 38
+          },
+          "score": -13.091,
+          "trades": 4,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 15,
+            "SMA(50)": 62
+          },
+          "score": -11.3902,
+          "trades": 4,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 25,
+            "SMA(50)": 50
+          },
+          "score": -7.7775,
+          "trades": 4,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 25,
+            "SMA(50)": 38
+          },
+          "score": -11.8534,
+          "trades": 5,
+          "eligible": true
+        },
+        {
+          "params": {
+            "SMA(20)": 25,
+            "SMA(50)": 62
+          },
+          "score": -6.2393,
+          "trades": 4,
+          "eligible": true
+        }
+      ],
+      "oos_pct": 0.6818
+    }
+  ],
+  "sessions": 258,
+  "checks": {
+    "optimized": {
+      "status": "PASS",
+      "implementation": "pandas rolling + NumPy targets + отдельный денежный цикл",
+      "sessions_compared": 258,
+      "max_abs_equity_difference_rub": 0.0,
+      "max_abs_trade_pnl_difference_rub": 0.0,
+      "return_difference_pp": 4.216e-05,
+      "drawdown_difference_pp": 8.45e-06,
+      "trade_fields_match": true,
+      "trade_mismatch_count": 0,
+      "trade_mismatches": [],
+      "primary_trades": 4,
+      "independent_trades": 4,
+      "tolerance_rub": 0.01,
+      "primary_equity_sha256": "b89b13078ce25579dcfd2e59f5f377affce871371531203f6e78ca626c9bce03"
+    },
+    "baseline": {
+      "status": "PASS",
+      "implementation": "pandas rolling + NumPy targets + отдельный денежный цикл",
+      "sessions_compared": 258,
+      "max_abs_equity_difference_rub": 0.0,
+      "max_abs_trade_pnl_difference_rub": 0.0,
+      "return_difference_pp": 3.918e-05,
+      "drawdown_difference_pp": 4.06e-06,
+      "trade_fields_match": true,
+      "trade_mismatch_count": 0,
+      "trade_mismatches": [],
+      "primary_trades": 5,
+      "independent_trades": 5,
+      "tolerance_rub": 0.01,
+      "primary_equity_sha256": "7e85ddea06fc03a6c030062687fb18f81f23779b3fd7da04ae4f43a8a90f6970"
+    }
+  },
+  "optimized": {
+    "initial_capital_rub": 1000000.0,
+    "final_equity_rub": 1088450.42,
+    "total_return_pct": 8.845,
+    "cagr_pct": 8.7513,
+    "max_drawdown_pct": -13.4917,
+    "max_drawdown_peak": "2025-03-17",
+    "max_drawdown_trough": "2025-04-08",
+    "max_underwater_days": 203,
+    "annualized_volatility_pct": 17.0018,
+    "sharpe_rf0": 0.5716,
+    "closed_trades": 4,
+    "long_trades": 4,
+    "short_trades": 0,
+    "orders": 8,
+    "win_rate_pct": 75.0,
+    "profit_factor": 4.8045,
+    "avg_trade_return_pct": 2.214,
+    "exposure_pct": 60.47,
+    "total_fees_rub": 4348.84,
+    "excess_return_pp": -1.3004
+  },
+  "baseline": {
+    "initial_capital_rub": 1000000.0,
+    "final_equity_rub": 1032118.61,
+    "total_return_pct": 3.2119,
+    "cagr_pct": 3.1787,
+    "max_drawdown_pct": -13.798,
+    "max_drawdown_peak": "2025-03-17",
+    "max_drawdown_trough": "2025-12-22",
+    "max_underwater_days": 203,
+    "annualized_volatility_pct": 17.1095,
+    "sharpe_rf0": 0.2656,
+    "closed_trades": 5,
+    "long_trades": 5,
+    "short_trades": 0,
+    "orders": 10,
+    "win_rate_pct": 20.0,
+    "profit_factor": 1.6564,
+    "avg_trade_return_pct": 0.7047,
+    "exposure_pct": 59.3,
+    "total_fees_rub": 5224.04,
+    "excess_return_pp": -6.9335
+  },
+  "buy_hold": {
+    "initial_capital_rub": 1000000.0,
+    "final_equity_rub": 1101454.02,
+    "total_return_pct": 10.1454,
+    "cagr_pct": 10.0373,
+    "max_drawdown_pct": -13.8032,
+    "max_drawdown_peak": "2025-07-17",
+    "max_drawdown_trough": "2025-10-08",
+    "max_underwater_days": 118,
+    "annualized_volatility_pct": 22.568,
+    "sharpe_rf0": 0.5302,
+    "closed_trades": 1,
+    "long_trades": 1,
+    "short_trades": 0,
+    "orders": 2,
+    "win_rate_pct": 100.0,
+    "profit_factor": null,
+    "avg_trade_return_pct": 10.1472,
+    "exposure_pct": 99.61,
+    "total_fees_rub": 1050.58
+  },
+  "equity": [
+    {
+      "date": "2024-12-26",
+      "optimized": 1000000.0,
+      "baseline": 1000000.0,
+      "buy_hold": 990535.7760000001,
+      "position": 0
+    },
+    {
+      "date": "2024-12-27",
+      "optimized": 1000000.0,
+      "baseline": 1000000.0,
+      "buy_hold": 996561.1359999999,
+      "position": 0
+    },
+    {
+      "date": "2024-12-28",
+      "optimized": 1004951.1489749999,
+      "baseline": 1000000.0,
+      "buy_hold": 1002549.7559999999,
+      "position": 1
+    },
+    {
+      "date": "2024-12-30",
+      "optimized": 1029258.9489750001,
+      "baseline": 1019303.5710000001,
+      "buy_hold": 1026798.1560000001,
+      "position": 1
+    },
+    {
+      "date": "2025-01-03",
+      "optimized": 1002815.008975,
+      "baseline": 993118.111,
+      "buy_hold": 1000418.836,
+      "position": 1
+    },
+    {
+      "date": "2025-01-06",
+      "optimized": 1010622.968975,
+      "baseline": 1000849.751,
+      "buy_hold": 1008207.716,
+      "position": 1
+    },
+    {
+      "date": "2025-01-08",
+      "optimized": 1020309.258975,
+      "baseline": 1010441.361,
+      "buy_hold": 1017870.336,
+      "position": 1
+    },
+    {
+      "date": "2025-01-09",
+      "optimized": 1001157.658975,
+      "baseline": 991476.9610000001,
+      "buy_hold": 998765.5360000001,
+      "position": 1
+    },
+    {
+      "date": "2025-01-10",
+      "optimized": 1026828.1689749999,
+      "baseline": 1016896.551,
+      "buy_hold": 1024373.316,
+      "position": 1
+    },
+    {
+      "date": "2025-01-13",
+      "optimized": 1030621.658975,
+      "baseline": 1020652.9610000001,
+      "buy_hold": 1028157.5360000001,
+      "position": 1
+    },
+    {
+      "date": "2025-01-14",
+      "optimized": 1030805.808975,
+      "baseline": 1020835.3110000001,
+      "buy_hold": 1028341.2360000001,
+      "position": 1
+    },
+    {
+      "date": "2025-01-15",
+      "optimized": 1041560.1689749999,
+      "baseline": 1031484.551,
+      "buy_hold": 1039069.316,
+      "position": 1
+    },
+    {
+      "date": "2025-01-16",
+      "optimized": 1037987.658975,
+      "baseline": 1027946.9610000001,
+      "buy_hold": 1035505.5360000001,
+      "position": 1
+    },
+    {
+      "date": "2025-01-17",
+      "optimized": 1044359.2489749999,
+      "baseline": 1034256.271,
+      "buy_hold": 1041861.5559999999,
+      "position": 1
+    },
+    {
+      "date": "2025-01-20",
+      "optimized": 1024692.028975,
+      "baseline": 1014781.291,
+      "buy_hold": 1022242.396,
+      "position": 1
+    },
+    {
+      "date": "2025-01-21",
+      "optimized": 1038171.808975,
+      "baseline": 1028129.3110000001,
+      "buy_hold": 1035689.2360000001,
+      "position": 1
+    },
+    {
+      "date": "2025-01-22",
+      "optimized": 1032684.138975,
+      "baseline": 1022695.2810000001,
+      "buy_hold": 1030214.976,
+      "position": 1
+    },
+    {
+      "date": "2025-01-23",
+      "optimized": 1033162.928975,
+      "baseline": 1023169.3910000001,
+      "buy_hold": 1030692.596,
+      "position": 1
+    },
+    {
+      "date": "2025-01-24",
+      "optimized": 1034083.678975,
+      "baseline": 1024081.1410000001,
+      "buy_hold": 1031611.096,
+      "position": 1
+    },
+    {
+      "date": "2025-01-27",
+      "optimized": 1013790.3489750001,
+      "baseline": 1003986.1710000001,
+      "buy_hold": 1011367.356,
+      "position": 1
+    },
+    {
+      "date": "2025-01-28",
+      "optimized": 1025281.308975,
+      "baseline": 1015364.8110000001,
+      "buy_hold": 1022830.2360000001,
+      "position": 1
+    },
+    {
+      "date": "2025-01-29",
+      "optimized": 1032684.138975,
+      "baseline": 1022695.2810000001,
+      "buy_hold": 1030214.976,
+      "position": 1
+    },
+    {
+      "date": "2025-01-30",
+      "optimized": 1038613.7689750001,
+      "baseline": 1028566.9510000001,
+      "buy_hold": 1036130.1160000002,
+      "position": 1
+    },
+    {
+      "date": "2025-01-31",
+      "optimized": 1034046.8489750001,
+      "baseline": 1024044.6710000001,
+      "buy_hold": 1031574.356,
+      "position": 1
+    },
+    {
+      "date": "2025-02-03",
+      "optimized": 1029700.908975,
+      "baseline": 1019741.2110000001,
+      "buy_hold": 1027239.0360000001,
+      "position": 1
+    },
+    {
+      "date": "2025-02-04",
+      "optimized": 1021782.458975,
+      "baseline": 1011900.161,
+      "buy_hold": 1019339.9359999999,
+      "position": 1
+    },
+    {
+      "date": "2025-02-05",
+      "optimized": 1041965.298975,
+      "baseline": 1031885.721,
+      "buy_hold": 1039473.456,
+      "position": 1
+    },
+    {
+      "date": "2025-02-06",
+      "optimized": 1057691.7089749998,
+      "baseline": 1047458.411,
+      "buy_hold": 1055161.4359999998,
+      "position": 1
+    },
+    {
+      "date": "2025-02-07",
+      "optimized": 1052756.488975,
+      "baseline": 1042571.4310000001,
+      "buy_hold": 1050238.2759999998,
+      "position": 1
+    },
+    {
+      "date": "2025-02-10",
+      "optimized": 1067967.2789750001,
+      "baseline": 1057633.541,
+      "buy_hold": 1065411.896,
+      "position": 1
+    },
+    {
+      "date": "2025-02-11",
+      "optimized": 1083141.238975,
+      "baseline": 1072659.181,
+      "buy_hold": 1080548.7759999998,
+      "position": 1
+    },
+    {
+      "date": "2025-02-12",
+      "optimized": 1156580.2589750001,
+      "baseline": 1145380.361,
+      "buy_hold": 1153808.336,
+      "position": 1
+    },
+    {
+      "date": "2025-02-13",
+      "optimized": 1142216.558975,
+      "baseline": 1131157.0610000002,
+      "buy_hold": 1139479.736,
+      "position": 1
+    },
+    {
+      "date": "2025-02-14",
+      "optimized": 1141369.468975,
+      "baseline": 1130318.2510000002,
+      "buy_hold": 1138634.716,
+      "position": 1
+    },
+    {
+      "date": "2025-02-17",
+      "optimized": 1176836.7589750001,
+      "baseline": 1165438.861,
+      "buy_hold": 1174015.336,
+      "position": 1
+    },
+    {
+      "date": "2025-02-18",
+      "optimized": 1152713.1089749997,
+      "baseline": 1141551.011,
+      "buy_hold": 1149950.636,
+      "position": 1
+    },
+    {
+      "date": "2025-02-19",
+      "optimized": 1163614.788975,
+      "baseline": 1152346.131,
+      "buy_hold": 1160825.676,
+      "position": 1
+    },
+    {
+      "date": "2025-02-20",
+      "optimized": 1160447.408975,
+      "baseline": 1149209.7110000001,
+      "buy_hold": 1157666.0359999998,
+      "position": 1
+    },
+    {
+      "date": "2025-02-21",
+      "optimized": 1159305.678975,
+      "baseline": 1148079.141,
+      "buy_hold": 1156527.096,
+      "position": 1
+    },
+    {
+      "date": "2025-02-24",
+      "optimized": 1164056.7489749999,
+      "baseline": 1152783.771,
+      "buy_hold": 1161266.5559999999,
+      "position": 1
+    },
+    {
+      "date": "2025-02-25",
+      "optimized": 1167518.768975,
+      "baseline": 1156211.9510000001,
+      "buy_hold": 1164720.116,
+      "position": 1
+    },
+    {
+      "date": "2025-02-26",
+      "optimized": 1142658.518975,
+      "baseline": 1131594.7010000001,
+      "buy_hold": 1139920.616,
+      "position": 1
+    },
+    {
+      "date": "2025-02-27",
+      "optimized": 1131167.558975,
+      "baseline": 1120216.0610000002,
+      "buy_hold": 1128457.736,
+      "position": 1
+    },
+    {
+      "date": "2025-02-28",
+      "optimized": 1140485.5489750002,
+      "baseline": 1129442.971,
+      "buy_hold": 1137752.9559999998,
+      "position": 1
+    },
+    {
+      "date": "2025-03-03",
+      "optimized": 1125274.7589750001,
+      "baseline": 1114380.861,
+      "buy_hold": 1122579.336,
+      "position": 1
+    },
+    {
+      "date": "2025-03-04",
+      "optimized": 1165419.4589749998,
+      "baseline": 1154133.1609999998,
+      "buy_hold": 1162625.9359999998,
+      "position": 1
+    },
+    {
+      "date": "2025-03-05",
+      "optimized": 1154959.738975,
+      "baseline": 1143775.681,
+      "buy_hold": 1152191.7759999998,
+      "position": 1
+    },
+    {
+      "date": "2025-03-06",
+      "optimized": 1160926.198975,
+      "baseline": 1149683.821,
+      "buy_hold": 1158143.656,
+      "position": 1
+    },
+    {
+      "date": "2025-03-07",
+      "optimized": 1167334.618975,
+      "baseline": 1156029.601,
+      "buy_hold": 1164536.416,
+      "position": 1
+    },
+    {
+      "date": "2025-03-10",
+      "optimized": 1169728.5689750002,
+      "baseline": 1158400.151,
+      "buy_hold": 1166924.5159999998,
+      "position": 1
+    },
+    {
+      "date": "2025-03-11",
+      "optimized": 1177536.5289750001,
+      "baseline": 1166131.791,
+      "buy_hold": 1174713.396,
+      "position": 1
+    },
+    {
+      "date": "2025-03-12",
+      "optimized": 1172748.6289749998,
+      "baseline": 1161390.6909999999,
+      "buy_hold": 1169937.1959999998,
+      "position": 1
+    },
+    {
+      "date": "2025-03-13",
+      "optimized": 1165308.968975,
+      "baseline": 1154023.7510000002,
+      "buy_hold": 1162515.716,
+      "position": 1
+    },
+    {
+      "date": "2025-03-14",
+      "optimized": 1180556.5889750002,
+      "baseline": 1169122.331,
+      "buy_hold": 1177726.076,
+      "position": 1
+    },
+    {
+      "date": "2025-03-17",
+      "optimized": 1200849.9189749998,
+      "baseline": 1189217.301,
+      "buy_hold": 1197969.8159999999,
+      "position": 1
+    },
+    {
+      "date": "2025-03-18",
+      "optimized": 1193631.238975,
+      "baseline": 1182069.181,
+      "buy_hold": 1190768.7759999998,
+      "position": 1
+    },
+    {
+      "date": "2025-03-19",
+      "optimized": 1198198.158975,
+      "baseline": 1186591.4610000001,
+      "buy_hold": 1195324.5359999998,
+      "position": 1
+    },
+    {
+      "date": "2025-03-20",
+      "optimized": 1193594.408975,
+      "baseline": 1182032.7110000001,
+      "buy_hold": 1190732.0359999998,
+      "position": 1
+    },
+    {
+      "date": "2025-03-21",
+      "optimized": 1190684.8389750002,
+      "baseline": 1179151.581,
+      "buy_hold": 1187829.576,
+      "position": 1
+    },
+    {
+      "date": "2025-03-24",
+      "optimized": 1176726.268975,
+      "baseline": 1165329.4510000001,
+      "buy_hold": 1173905.116,
+      "position": 1
+    },
+    {
+      "date": "2025-03-25",
+      "optimized": 1177941.658975,
+      "baseline": 1166532.9610000001,
+      "buy_hold": 1175117.5359999998,
+      "position": 1
+    },
+    {
+      "date": "2025-03-26",
+      "optimized": 1161110.348975,
+      "baseline": 1149866.171,
+      "buy_hold": 1158327.356,
+      "position": 1
+    },
+    {
+      "date": "2025-03-27",
+      "optimized": 1149066.9389749998,
+      "baseline": 1137940.481,
+      "buy_hold": 1146313.376,
+      "position": 1
+    },
+    {
+      "date": "2025-03-28",
+      "optimized": 1134629.578975,
+      "baseline": 1123644.2410000002,
+      "buy_hold": 1131911.2959999999,
+      "position": 1
+    },
+    {
+      "date": "2025-03-31",
+      "optimized": 1140817.018975,
+      "baseline": 1129771.2010000001,
+      "buy_hold": 1138083.616,
+      "position": 1
+    },
+    {
+      "date": "2025-04-01",
+      "optimized": 1116951.178975,
+      "baseline": 1106138.641,
+      "buy_hold": 1114276.096,
+      "position": 1
+    },
+    {
+      "date": "2025-04-02",
+      "optimized": 1127521.388975,
+      "baseline": 1116605.5310000002,
+      "buy_hold": 1124820.476,
+      "position": 1
+    },
+    {
+      "date": "2025-04-03",
+      "optimized": 1112715.7289749999,
+      "baseline": 1101944.591,
+      "buy_hold": 1110050.9959999998,
+      "position": 1
+    },
+    {
+      "date": "2025-04-04",
+      "optimized": 1051062.308975,
+      "baseline": 1040893.8110000001,
+      "buy_hold": 1048548.2360000001,
+      "position": 1
+    },
+    {
+      "date": "2025-04-07",
+      "optimized": 1059201.738975,
+      "baseline": 1048953.681,
+      "buy_hold": 1056667.7759999998,
+      "position": 1
+    },
+    {
+      "date": "2025-04-08",
+      "optimized": 1038834.7489749999,
+      "baseline": 1028785.771,
+      "buy_hold": 1036350.5559999999,
+      "position": 1
+    },
+    {
+      "date": "2025-04-09",
+      "optimized": 1080710.4589749998,
+      "baseline": 1070252.1609999998,
+      "buy_hold": 1078123.9359999998,
+      "position": 1
+    },
+    {
+      "date": "2025-04-10",
+      "optimized": 1082710.16224,
+      "baseline": 1066823.981,
+      "buy_hold": 1074670.376,
+      "position": 0
+    },
+    {
+      "date": "2025-04-11",
+      "optimized": 1082710.16224,
+      "baseline": 1093629.431,
+      "buy_hold": 1101674.2759999998,
+      "position": 0
+    },
+    {
+      "date": "2025-04-14",
+      "optimized": 1082710.16224,
+      "baseline": 1081557.861,
+      "buy_hold": 1089513.336,
+      "position": 0
+    },
+    {
+      "date": "2025-04-15",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1094987.596,
+      "position": 0
+    },
+    {
+      "date": "2025-04-16",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1105311.5359999998,
+      "position": 0
+    },
+    {
+      "date": "2025-04-17",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1120007.5359999998,
+      "position": 0
+    },
+    {
+      "date": "2025-04-18",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1102409.076,
+      "position": 0
+    },
+    {
+      "date": "2025-04-21",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1132205.216,
+      "position": 0
+    },
+    {
+      "date": "2025-04-22",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1147378.836,
+      "position": 0
+    },
+    {
+      "date": "2025-04-23",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1139112.336,
+      "position": 0
+    },
+    {
+      "date": "2025-04-24",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1139700.176,
+      "position": 0
+    },
+    {
+      "date": "2025-04-25",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1163691.396,
+      "position": 0
+    },
+    {
+      "date": "2025-04-28",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1154653.356,
+      "position": 0
+    },
+    {
+      "date": "2025-04-29",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1136944.676,
+      "position": 0
+    },
+    {
+      "date": "2025-04-30",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1131029.5359999998,
+      "position": 0
+    },
+    {
+      "date": "2025-05-02",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1102225.376,
+      "position": 0
+    },
+    {
+      "date": "2025-05-05",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1082679.6959999998,
+      "position": 0
+    },
+    {
+      "date": "2025-05-06",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1109793.8159999999,
+      "position": 0
+    },
+    {
+      "date": "2025-05-07",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1112622.7959999999,
+      "position": 0
+    },
+    {
+      "date": "2025-05-08",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1110271.4359999998,
+      "position": 0
+    },
+    {
+      "date": "2025-05-12",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1142088.2759999998,
+      "position": 0
+    },
+    {
+      "date": "2025-05-13",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1143668.096,
+      "position": 0
+    },
+    {
+      "date": "2025-05-14",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1117839.876,
+      "position": 0
+    },
+    {
+      "date": "2025-05-15",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1119713.616,
+      "position": 0
+    },
+    {
+      "date": "2025-05-16",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1125665.4959999998,
+      "position": 0
+    },
+    {
+      "date": "2025-05-19",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1132976.7559999998,
+      "position": 0
+    },
+    {
+      "date": "2025-05-20",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1125004.176,
+      "position": 0
+    },
+    {
+      "date": "2025-05-21",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1116994.856,
+      "position": 0
+    },
+    {
+      "date": "2025-05-22",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1112145.176,
+      "position": 0
+    },
+    {
+      "date": "2025-05-23",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1110528.616,
+      "position": 0
+    },
+    {
+      "date": "2025-05-26",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1094179.3159999999,
+      "position": 0
+    },
+    {
+      "date": "2025-05-27",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1097596.136,
+      "position": 0
+    },
+    {
+      "date": "2025-05-28",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1133491.116,
+      "position": 0
+    },
+    {
+      "date": "2025-05-29",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1126804.4359999998,
+      "position": 0
+    },
+    {
+      "date": "2025-05-30",
+      "optimized": 1082710.16224,
+      "baseline": 1081053.645015,
+      "buy_hold": 1136540.5359999998,
+      "position": 0
+    },
+    {
+      "date": "2025-06-02",
+      "optimized": 1083288.5390499998,
+      "baseline": 1081053.645015,
+      "buy_hold": 1137752.9559999998,
+      "position": 1
+    },
+    {
+      "date": "2025-06-03",
+      "optimized": 1097000.69905,
+      "baseline": 1081053.645015,
+      "buy_hold": 1152155.0359999998,
+      "position": 1
+    },
+    {
+      "date": "2025-06-04",
+      "optimized": 1095881.3390499998,
+      "baseline": 1077863.838015,
+      "buy_hold": 1150979.356,
+      "position": 1
+    },
+    {
+      "date": "2025-06-05",
+      "optimized": 1112426.8790499996,
+      "baseline": 1094139.7680149998,
+      "buy_hold": 1168357.376,
+      "position": 1
+    },
+    {
+      "date": "2025-06-06",
+      "optimized": 1095531.5390499998,
+      "baseline": 1077519.738015,
+      "buy_hold": 1150611.9559999998,
+      "position": 1
+    },
+    {
+      "date": "2025-06-09",
+      "optimized": 1088675.45905,
+      "baseline": 1070775.378015,
+      "buy_hold": 1143410.916,
+      "position": 1
+    },
+    {
+      "date": "2025-06-10",
+      "optimized": 1079965.43905,
+      "baseline": 1062207.288015,
+      "buy_hold": 1134262.656,
+      "position": 1
+    },
+    {
+      "date": "2025-06-11",
+      "optimized": 1091578.7990499998,
+      "baseline": 1073631.408015,
+      "buy_hold": 1146460.336,
+      "position": 1
+    },
+    {
+      "date": "2025-06-13",
+      "optimized": 1085282.3990499997,
+      "baseline": 1067437.608015,
+      "buy_hold": 1139847.136,
+      "position": 1
+    },
+    {
+      "date": "2025-06-16",
+      "optimized": 1089829.7990499998,
+      "baseline": 1071910.908015,
+      "buy_hold": 1144623.336,
+      "position": 1
+    },
+    {
+      "date": "2025-06-17",
+      "optimized": 1097035.67905,
+      "baseline": 1078999.368015,
+      "buy_hold": 1152191.7759999998,
+      "position": 1
+    },
+    {
+      "date": "2025-06-18",
+      "optimized": 1096406.0390499998,
+      "baseline": 1078379.988015,
+      "buy_hold": 1151530.4559999998,
+      "position": 1
+    },
+    {
+      "date": "2025-06-19",
+      "optimized": 1093187.8790499996,
+      "baseline": 1075214.2680149998,
+      "buy_hold": 1148150.376,
+      "position": 1
+    },
+    {
+      "date": "2025-06-20",
+      "optimized": 1083533.3990499997,
+      "baseline": 1065717.108015,
+      "buy_hold": 1138010.136,
+      "position": 1
+    },
+    {
+      "date": "2025-06-23",
+      "optimized": 1085177.45905,
+      "baseline": 1067334.378015,
+      "buy_hold": 1139736.916,
+      "position": 1
+    },
+    {
+      "date": "2025-06-24",
+      "optimized": 1089375.0590499998,
+      "baseline": 1071463.5780149999,
+      "buy_hold": 1144145.716,
+      "position": 1
+    },
+    {
+      "date": "2025-06-25",
+      "optimized": 1097805.2390499997,
+      "baseline": 1079756.388015,
+      "buy_hold": 1153000.0559999999,
+      "position": 1
+    },
+    {
+      "date": "2025-06-26",
+      "optimized": 1094517.1190499996,
+      "baseline": 1076521.8480149999,
+      "buy_hold": 1149546.4959999998,
+      "position": 1
+    },
+    {
+      "date": "2025-06-27",
+      "optimized": 1102702.43905,
+      "baseline": 1084573.788015,
+      "buy_hold": 1158143.656,
+      "position": 1
+    },
+    {
+      "date": "2025-06-30",
+      "optimized": 1106095.4990499998,
+      "baseline": 1087911.5580149998,
+      "buy_hold": 1161707.4359999998,
+      "position": 1
+    },
+    {
+      "date": "2025-07-01",
+      "optimized": 1114035.95905,
+      "baseline": 1095722.628015,
+      "buy_hold": 1170047.416,
+      "position": 1
+    },
+    {
+      "date": "2025-07-02",
+      "optimized": 1117568.93905,
+      "baseline": 1099198.038015,
+      "buy_hold": 1173758.156,
+      "position": 1
+    },
+    {
+      "date": "2025-07-03",
+      "optimized": 1116659.45905,
+      "baseline": 1098303.378015,
+      "buy_hold": 1172802.916,
+      "position": 1
+    },
+    {
+      "date": "2025-07-04",
+      "optimized": 1117603.9190499997,
+      "baseline": 1099232.448015,
+      "buy_hold": 1173794.896,
+      "position": 1
+    },
+    {
+      "date": "2025-07-07",
+      "optimized": 1096825.7990499998,
+      "baseline": 1078792.908015,
+      "buy_hold": 1151971.336,
+      "position": 1
+    },
+    {
+      "date": "2025-07-08",
+      "optimized": 1083568.3790499996,
+      "baseline": 1065751.5180149998,
+      "buy_hold": 1138046.876,
+      "position": 1
+    },
+    {
+      "date": "2025-07-09",
+      "optimized": 1084897.6190499996,
+      "baseline": 1067059.0980149999,
+      "buy_hold": 1139442.9959999998,
+      "position": 1
+    },
+    {
+      "date": "2025-07-10",
+      "optimized": 1098609.7790499998,
+      "baseline": 1080547.8180149999,
+      "buy_hold": 1153845.076,
+      "position": 1
+    },
+    {
+      "date": "2025-07-11",
+      "optimized": 1084163.0390499998,
+      "baseline": 1066336.488015,
+      "buy_hold": 1138671.4559999998,
+      "position": 1
+    },
+    {
+      "date": "2025-07-14",
+      "optimized": 1112461.8590499999,
+      "baseline": 1094174.178015,
+      "buy_hold": 1168394.116,
+      "position": 1
+    },
+    {
+      "date": "2025-07-15",
+      "optimized": 1119527.8190499998,
+      "baseline": 1101124.998015,
+      "buy_hold": 1175815.596,
+      "position": 1
+    },
+    {
+      "date": "2025-07-16",
+      "optimized": 1125089.6390499996,
+      "baseline": 1106596.188015,
+      "buy_hold": 1181657.2559999998,
+      "position": 1
+    },
+    {
+      "date": "2025-07-17",
+      "optimized": 1144223.69905,
+      "baseline": 1125418.458015,
+      "buy_hold": 1201754.0359999998,
+      "position": 1
+    },
+    {
+      "date": "2025-07-18",
+      "optimized": 1081084.7990499998,
+      "baseline": 1063308.408015,
+      "buy_hold": 1135438.336,
+      "position": 1
+    },
+    {
+      "date": "2025-07-21",
+      "optimized": 1085981.9990499998,
+      "baseline": 1068125.8080149998,
+      "buy_hold": 1140581.9359999998,
+      "position": 1
+    },
+    {
+      "date": "2025-07-22",
+      "optimized": 1086926.45905,
+      "baseline": 1069054.878015,
+      "buy_hold": 1141573.916,
+      "position": 1
+    },
+    {
+      "date": "2025-07-23",
+      "optimized": 1095356.6390499996,
+      "baseline": 1077347.688015,
+      "buy_hold": 1150428.2559999998,
+      "position": 1
+    },
+    {
+      "date": "2025-07-24",
+      "optimized": 1087486.1390499996,
+      "baseline": 1069605.438015,
+      "buy_hold": 1142161.7559999998,
+      "position": 1
+    },
+    {
+      "date": "2025-07-25",
+      "optimized": 1080839.93905,
+      "baseline": 1063067.538015,
+      "buy_hold": 1135181.156,
+      "position": 1
+    },
+    {
+      "date": "2025-07-28",
+      "optimized": 1063489.8590499999,
+      "baseline": 1046000.1780150001,
+      "buy_hold": 1116958.116,
+      "position": 1
+    },
+    {
+      "date": "2025-07-29",
+      "optimized": 1068002.2790499998,
+      "baseline": 1050439.0680149999,
+      "buy_hold": 1121697.576,
+      "position": 1
+    },
+    {
+      "date": "2025-07-30",
+      "optimized": 1061146.19905,
+      "baseline": 1043694.708015,
+      "buy_hold": 1114496.5359999998,
+      "position": 1
+    },
+    {
+      "date": "2025-07-31",
+      "optimized": 1066917.8990499997,
+      "baseline": 1049372.358015,
+      "buy_hold": 1120558.636,
+      "position": 1
+    },
+    {
+      "date": "2025-08-01",
+      "optimized": 1064364.3590499999,
+      "baseline": 1046860.4280150001,
+      "buy_hold": 1117876.616,
+      "position": 1
+    },
+    {
+      "date": "2025-08-04",
+      "optimized": 1077411.8990499997,
+      "baseline": 1050051.439365,
+      "buy_hold": 1131580.636,
+      "position": 1
+    },
+    {
+      "date": "2025-08-05",
+      "optimized": 1075418.0390499998,
+      "baseline": 1050051.439365,
+      "buy_hold": 1129486.4559999998,
+      "position": 1
+    },
+    {
+      "date": "2025-08-06",
+      "optimized": 1085352.3590499999,
+      "baseline": 1050051.439365,
+      "buy_hold": 1139920.616,
+      "position": 1
+    },
+    {
+      "date": "2025-08-07",
+      "optimized": 1096580.93905,
+      "baseline": 1050051.439365,
+      "buy_hold": 1151714.156,
+      "position": 1
+    },
+    {
+      "date": "2025-08-08",
+      "optimized": 1112461.8590499999,
+      "baseline": 1050051.439365,
+      "buy_hold": 1168394.116,
+      "position": 1
+    },
+    {
+      "date": "2025-08-11",
+      "optimized": 1111937.1590499997,
+      "baseline": 1050051.439365,
+      "buy_hold": 1167843.0159999998,
+      "position": 1
+    },
+    {
+      "date": "2025-08-12",
+      "optimized": 1112566.7990499998,
+      "baseline": 1050051.439365,
+      "buy_hold": 1168504.336,
+      "position": 1
+    },
+    {
+      "date": "2025-08-13",
+      "optimized": 1110852.7790499998,
+      "baseline": 1050051.439365,
+      "buy_hold": 1166704.076,
+      "position": 1
+    },
+    {
+      "date": "2025-08-14",
+      "optimized": 1110612.11665,
+      "baseline": 1050051.439365,
+      "buy_hold": 1171186.356,
+      "position": 0
+    },
+    {
+      "date": "2025-08-15",
+      "optimized": 1110612.11665,
+      "baseline": 1050051.439365,
+      "buy_hold": 1173647.9359999998,
+      "position": 0
+    },
+    {
+      "date": "2025-08-18",
+      "optimized": 1110612.11665,
+      "baseline": 1050051.439365,
+      "buy_hold": 1169900.4559999998,
+      "position": 0
+    },
+    {
+      "date": "2025-08-19",
+      "optimized": 1110612.11665,
+      "baseline": 1050051.439365,
+      "buy_hold": 1162993.336,
+      "position": 0
+    },
+    {
+      "date": "2025-08-20",
+      "optimized": 1110612.11665,
+      "baseline": 1050051.439365,
+      "buy_hold": 1154432.916,
+      "position": 0
+    },
+    {
+      "date": "2025-08-21",
+      "optimized": 1110612.11665,
+      "baseline": 1050051.439365,
+      "buy_hold": 1139038.856,
+      "position": 0
+    },
+    {
+      "date": "2025-08-22",
+      "optimized": 1110612.11665,
+      "baseline": 1050051.439365,
+      "buy_hold": 1146644.0359999998,
+      "position": 0
+    },
+    {
+      "date": "2025-08-25",
+      "optimized": 1110612.11665,
+      "baseline": 1050051.439365,
+      "buy_hold": 1144329.416,
+      "position": 0
+    },
+    {
+      "date": "2025-08-26",
+      "optimized": 1110612.11665,
+      "baseline": 1050051.439365,
+      "buy_hold": 1145688.7959999999,
+      "position": 0
+    },
+    {
+      "date": "2025-08-27",
+      "optimized": 1110612.11665,
+      "baseline": 1050051.439365,
+      "buy_hold": 1149326.0559999999,
+      "position": 0
+    },
+    {
+      "date": "2025-08-28",
+      "optimized": 1102220.4544600002,
+      "baseline": 1050051.439365,
+      "buy_hold": 1142125.0159999998,
+      "position": 1
+    },
+    {
+      "date": "2025-08-29",
+      "optimized": 1099454.5744600003,
+      "baseline": 1045682.7098850003,
+      "buy_hold": 1139259.2959999999,
+      "position": 1
+    },
+    {
+      "date": "2025-09-01",
+      "optimized": 1096475.9344600001,
+      "baseline": 1042850.229885,
+      "buy_hold": 1136173.136,
+      "position": 1
+    },
+    {
+      "date": "2025-09-02",
+      "optimized": 1093780.9744600002,
+      "baseline": 1040287.5098850001,
+      "buy_hold": 1133380.896,
+      "position": 1
+    },
+    {
+      "date": "2025-09-03",
+      "optimized": 1097504.2744600002,
+      "baseline": 1043828.1098850002,
+      "buy_hold": 1137238.596,
+      "position": 1
+    },
+    {
+      "date": "2025-09-04",
+      "optimized": 1094844.7744600002,
+      "baseline": 1041299.1098850002,
+      "buy_hold": 1134483.096,
+      "position": 1
+    },
+    {
+      "date": "2025-09-05",
+      "optimized": 1101085.7344600002,
+      "baseline": 1047233.8298850001,
+      "buy_hold": 1140949.336,
+      "position": 1
+    },
+    {
+      "date": "2025-09-08",
+      "optimized": 1109347.91446,
+      "baseline": 1055090.5898850001,
+      "buy_hold": 1149509.7559999998,
+      "position": 1
+    },
+    {
+      "date": "2025-09-09",
+      "optimized": 1110163.4944600002,
+      "baseline": 1055866.1498850002,
+      "buy_hold": 1150354.7759999998,
+      "position": 1
+    },
+    {
+      "date": "2025-09-10",
+      "optimized": 1111699.53301,
+      "baseline": 1044738.5498850001,
+      "buy_hold": 1138230.576,
+      "position": 0
+    },
+    {
+      "date": "2025-09-11",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1128494.476,
+      "position": 0
+    },
+    {
+      "date": "2025-09-12",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1115231.336,
+      "position": 0
+    },
+    {
+      "date": "2025-09-15",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1111483.856,
+      "position": 0
+    },
+    {
+      "date": "2025-09-16",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1108985.5359999998,
+      "position": 0
+    },
+    {
+      "date": "2025-09-17",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1118905.336,
+      "position": 0
+    },
+    {
+      "date": "2025-09-18",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1108544.656,
+      "position": 0
+    },
+    {
+      "date": "2025-09-19",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1083414.4959999998,
+      "position": 0
+    },
+    {
+      "date": "2025-09-22",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1095208.0359999998,
+      "position": 0
+    },
+    {
+      "date": "2025-09-23",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1071510.736,
+      "position": 0
+    },
+    {
+      "date": "2025-09-24",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1077793.2759999998,
+      "position": 0
+    },
+    {
+      "date": "2025-09-25",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1065264.9359999998,
+      "position": 0
+    },
+    {
+      "date": "2025-09-26",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1070518.7559999998,
+      "position": 0
+    },
+    {
+      "date": "2025-09-29",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1056704.5159999998,
+      "position": 0
+    },
+    {
+      "date": "2025-09-30",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1059606.976,
+      "position": 0
+    },
+    {
+      "date": "2025-10-01",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1052405.9359999998,
+      "position": 0
+    },
+    {
+      "date": "2025-10-02",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1048070.6160000002,
+      "position": 0
+    },
+    {
+      "date": "2025-10-03",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1039583.6760000001,
+      "position": 0
+    },
+    {
+      "date": "2025-10-06",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1067689.7759999998,
+      "position": 0
+    },
+    {
+      "date": "2025-10-07",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1079924.1959999998,
+      "position": 0
+    },
+    {
+      "date": "2025-10-08",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1035872.9359999999,
+      "position": 0
+    },
+    {
+      "date": "2025-10-09",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1063317.716,
+      "position": 0
+    },
+    {
+      "date": "2025-10-10",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1047703.216,
+      "position": 0
+    },
+    {
+      "date": "2025-10-13",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1048695.196,
+      "position": 0
+    },
+    {
+      "date": "2025-10-14",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1041016.5360000001,
+      "position": 0
+    },
+    {
+      "date": "2025-10-15",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1042633.096,
+      "position": 0
+    },
+    {
+      "date": "2025-10-16",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1113063.676,
+      "position": 0
+    },
+    {
+      "date": "2025-10-17",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1105715.676,
+      "position": 0
+    },
+    {
+      "date": "2025-10-20",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1117068.336,
+      "position": 0
+    },
+    {
+      "date": "2025-10-21",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1085729.116,
+      "position": 0
+    },
+    {
+      "date": "2025-10-22",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1065705.8159999999,
+      "position": 0
+    },
+    {
+      "date": "2025-10-23",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1072245.5359999998,
+      "position": 0
+    },
+    {
+      "date": "2025-10-24",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1056631.0359999998,
+      "position": 0
+    },
+    {
+      "date": "2025-10-27",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1040538.9160000001,
+      "position": 0
+    },
+    {
+      "date": "2025-10-28",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1063648.376,
+      "position": 0
+    },
+    {
+      "date": "2025-10-29",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1067469.336,
+      "position": 0
+    },
+    {
+      "date": "2025-10-30",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1088117.216,
+      "position": 0
+    },
+    {
+      "date": "2025-10-31",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1072576.1959999998,
+      "position": 0
+    },
+    {
+      "date": "2025-11-01",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1079226.136,
+      "position": 0
+    },
+    {
+      "date": "2025-11-03",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1095171.2959999999,
+      "position": 0
+    },
+    {
+      "date": "2025-11-05",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1086574.136,
+      "position": 0
+    },
+    {
+      "date": "2025-11-06",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1081320.3159999999,
+      "position": 0
+    },
+    {
+      "date": "2025-11-07",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1090762.4959999998,
+      "position": 0
+    },
+    {
+      "date": "2025-11-10",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1104062.376,
+      "position": 0
+    },
+    {
+      "date": "2025-11-11",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1106487.216,
+      "position": 0
+    },
+    {
+      "date": "2025-11-12",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1099028.9959999998,
+      "position": 0
+    },
+    {
+      "date": "2025-11-13",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1099028.9959999998,
+      "position": 0
+    },
+    {
+      "date": "2025-11-14",
+      "optimized": 1111699.53301,
+      "baseline": 1044216.294525,
+      "buy_hold": 1092966.896,
+      "position": 0
+    },
+    {
+      "date": "2025-11-17",
+      "optimized": 1111699.53301,
+      "baseline": 1034012.5047650001,
+      "buy_hold": 1082826.656,
+      "position": 0
+    },
+    {
+      "date": "2025-11-18",
+      "optimized": 1111699.53301,
+      "baseline": 1033495.636045,
+      "buy_hold": 1100314.896,
+      "position": 0
+    },
+    {
+      "date": "2025-11-19",
+      "optimized": 1111699.53301,
+      "baseline": 1049333.436045,
+      "buy_hold": 1119823.836,
+      "position": 0
+    },
+    {
+      "date": "2025-11-20",
+      "optimized": 1111699.53301,
+      "baseline": 1060144.456045,
+      "buy_hold": 1131360.1959999998,
+      "position": 0
+    },
+    {
+      "date": "2025-11-21",
+      "optimized": 1111699.53301,
+      "baseline": 1056047.286045,
+      "buy_hold": 1126988.136,
+      "position": 0
+    },
+    {
+      "date": "2025-11-24",
+      "optimized": 1111699.53301,
+      "baseline": 1053189.596045,
+      "buy_hold": 1123938.716,
+      "position": 0
+    },
+    {
+      "date": "2025-11-25",
+      "optimized": 1113322.59001,
+      "baseline": 1055702.9860450001,
+      "buy_hold": 1126620.736,
+      "position": 1
+    },
+    {
+      "date": "2025-11-26",
+      "optimized": 1107367.7500099998,
+      "baseline": 1050056.4660450001,
+      "buy_hold": 1120595.376,
+      "position": 1
+    },
+    {
+      "date": "2025-11-27",
+      "optimized": 1087651.4200099998,
+      "baseline": 1031360.976045,
+      "buy_hold": 1100645.5559999999,
+      "position": 1
+    },
+    {
+      "date": "2025-11-28",
+      "optimized": 1104499.2600099999,
+      "baseline": 1047336.4960450002,
+      "buy_hold": 1117692.916,
+      "position": 1
+    },
+    {
+      "date": "2025-12-01",
+      "optimized": 1108239.1900099998,
+      "baseline": 1050882.786045,
+      "buy_hold": 1121477.136,
+      "position": 1
+    },
+    {
+      "date": "2025-12-02",
+      "optimized": 1103046.8600099997,
+      "baseline": 1045959.2960450001,
+      "buy_hold": 1116223.3159999999,
+      "position": 1
+    },
+    {
+      "date": "2025-12-03",
+      "optimized": 1099706.34001,
+      "baseline": 1042791.7360450001,
+      "buy_hold": 1112843.236,
+      "position": 1
+    },
+    {
+      "date": "2025-12-04",
+      "optimized": 1095748.55001,
+      "baseline": 1039038.866045,
+      "buy_hold": 1108838.576,
+      "position": 1
+    },
+    {
+      "date": "2025-12-05",
+      "optimized": 1115573.81001,
+      "baseline": 1057837.6460450003,
+      "buy_hold": 1128898.616,
+      "position": 1
+    },
+    {
+      "date": "2025-12-08",
+      "optimized": 1107331.4400099998,
+      "baseline": 1050022.036045,
+      "buy_hold": 1120558.636,
+      "position": 1
+    },
+    {
+      "date": "2025-12-09",
+      "optimized": 1112560.0800099997,
+      "baseline": 1054979.956045,
+      "buy_hold": 1125849.1959999998,
+      "position": 1
+    },
+    {
+      "date": "2025-12-10",
+      "optimized": 1113794.62001,
+      "baseline": 1056150.5760450002,
+      "buy_hold": 1127098.356,
+      "position": 1
+    },
+    {
+      "date": "2025-12-11",
+      "optimized": 1115464.8800099997,
+      "baseline": 1057734.356045,
+      "buy_hold": 1128788.396,
+      "position": 1
+    },
+    {
+      "date": "2025-12-12",
+      "optimized": 1103373.65001,
+      "baseline": 1046269.1660450002,
+      "buy_hold": 1116553.976,
+      "position": 1
+    },
+    {
+      "date": "2025-12-15",
+      "optimized": 1107803.4700099998,
+      "baseline": 1050469.626045,
+      "buy_hold": 1121036.2559999998,
+      "position": 1
+    },
+    {
+      "date": "2025-12-16",
+      "optimized": 1106714.1700099998,
+      "baseline": 1049436.726045,
+      "buy_hold": 1119934.0559999999,
+      "position": 1
+    },
+    {
+      "date": "2025-12-17",
+      "optimized": 1102066.4900099998,
+      "baseline": 1045029.6860450001,
+      "buy_hold": 1115231.336,
+      "position": 1
+    },
+    {
+      "date": "2025-12-18",
+      "optimized": 1096474.7500099998,
+      "baseline": 1039727.466045,
+      "buy_hold": 1109573.376,
+      "position": 1
+    },
+    {
+      "date": "2025-12-19",
+      "optimized": 1088885.9600099998,
+      "baseline": 1032531.5960450001,
+      "buy_hold": 1101894.716,
+      "position": 1
+    },
+    {
+      "date": "2025-12-22",
+      "optimized": 1081079.31001,
+      "baseline": 1025129.1460450002,
+      "buy_hold": 1093995.616,
+      "position": 1
+    },
+    {
+      "date": "2025-12-23",
+      "optimized": 1091718.1400099997,
+      "baseline": 1035217.136045,
+      "buy_hold": 1104760.4359999998,
+      "position": 1
+    },
+    {
+      "date": "2025-12-24",
+      "optimized": 1096728.9200099998,
+      "baseline": 1039968.476045,
+      "buy_hold": 1109830.5559999999,
+      "position": 1
+    },
+    {
+      "date": "2025-12-25",
+      "optimized": 1090302.05001,
+      "baseline": 1033874.366045,
+      "buy_hold": 1103327.576,
+      "position": 1
+    },
+    {
+      "date": "2025-12-26",
+      "optimized": 1098471.80001,
+      "baseline": 1041621.116045,
+      "buy_hold": 1111594.076,
+      "position": 1
+    },
+    {
+      "date": "2025-12-29",
+      "optimized": 1088268.6900099998,
+      "baseline": 1031946.2860450001,
+      "buy_hold": 1101270.136,
+      "position": 1
+    },
+    {
+      "date": "2025-12-30",
+      "optimized": 1088450.4215599997,
+      "baseline": 1032118.608195,
+      "buy_hold": 1101454.0196999998,
+      "position": 0
+    }
+  ],
+  "trades": [
+    {
+      "entry_date": "2024-12-28",
+      "side": "long",
+      "exit_date": "2025-04-10",
+      "entry_price_rub": 271.35,
+      "exit_price_rub": 294.09,
+      "quantity": 3683,
+      "fees_rub": 1041.26,
+      "net_pnl_rub": 82710.16,
+      "return_pct": 8.272,
+      "holding_days": 103,
+      "exit_reason": "signal"
+    },
+    {
+      "entry_date": "2025-06-02",
+      "side": "long",
+      "exit_date": "2025-08-14",
+      "entry_price_rub": 309.31,
+      "exit_price_rub": 317.6,
+      "quantity": 3498,
+      "fees_rub": 1096.47,
+      "net_pnl_rub": 27901.95,
+      "return_pct": 2.5775,
+      "holding_days": 73,
+      "exit_reason": "signal"
+    },
+    {
+      "entry_date": "2025-08-28",
+      "side": "long",
+      "exit_date": "2025-09-10",
+      "entry_price_rub": 313.03,
+      "exit_price_rub": 313.65,
+      "quantity": 3546,
+      "fees_rub": 1111.1,
+      "net_pnl_rub": 1087.42,
+      "return_pct": 0.0979,
+      "holding_days": 13,
+      "exit_reason": "signal"
+    },
+    {
+      "entry_date": "2025-11-25",
+      "side": "long",
+      "exit_date": "2025-12-30",
+      "entry_price_rub": 306.0,
+      "exit_price_rub": 299.9,
+      "quantity": 3631,
+      "fees_rub": 1100.01,
+      "net_pnl_rub": -23249.11,
+      "return_pct": -2.0914,
+      "holding_days": 35,
+      "exit_reason": "end_of_data"
+    }
+  ],
+  "source": "iss_cache",
+  "sha256": "3774464b77ab7943b2bc5252d47821babc8f16d1883c9c9009e9d93c2b4faccc",
+  "version": 1,
+  "warning": null
+}

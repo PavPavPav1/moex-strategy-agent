@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>MOEX Agent · Анализ стратегий</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <div id="shade"></div>
+  <aside>
+    <div class="brand"><img src="/assets/mark.svg" alt="" width="34">MOEX <b>Agent</b><button data-action="menu" class="icon" title="Скрыть панель" data-icon="panel"></button></div>
+    <button class="primary new" data-action="new"><i data-icon="plus"></i>Новый диалог<kbd>⌘ K</kbd></button>
+    <nav>
+      <button data-action="library"><i data-icon="bookmark"></i>Сохранённые<span id="count"></span></button>
+      <button data-action="compare"><i data-icon="compare"></i>Сравнение версий</button>
+    </nav>
+    <div class="section">ДИАЛОГИ<button data-action="search" class="icon" title="Поиск по диалогам" data-icon="search"></button></div>
+    <input id="search" placeholder="Найти диалог" aria-label="Найти диалог" hidden>
+    <div id="history"></div>
+    <div class="bottom">
+      <button data-action="guide"><i data-icon="help"></i>Как пользоваться</button>
+      <button data-action="settings" class="profile"><span class="avatar" id="initial">А</span><span id="profile">Профиль</span><i data-icon="settings"></i></button>
+    </div>
+  </aside>
+  <main>
+    <header>
+      <button data-action="menu" title="Диалоги" class="icon" data-icon="panel"></button>
+      <div id="title">Новый диалог</div>
+      <button id="dataMode" data-action="mode"><i data-icon="database"></i><span>Снимок</span><i data-icon="down"></i></button>
+      <button data-action="trace" id="trace" class="icon" title="Трассировка последнего запуска" data-icon="activity"></button>
+    </header>
+    <div id="feed"><div class="content" id="messages" role="log" aria-label="Сообщения"></div></div>
+    <div id="dock" class="content">
+      <div id="suggestions"></div>
+      <form id="composer">
+        <textarea required id="text" maxlength="2000" rows="1" placeholder="Опишите стратегию или задайте вопрос…" aria-label="Сообщение"></textarea>
+        <div class="tools">
+          <button type="button" class="icon" data-action="builder" title="Параметры стратегии" data-icon="sliders"></button>
+          <button type="button" data-action="settings" id="model"></button>
+          <small>Enter ↵</small>
+          <button type="submit" id="send" title="Отправить" data-icon="arrow"></button>
+        </div>
+      </form>
+      <footer>Исследование на исторических данных. Не является инвестиционной рекомендацией.</footer>
+    </div>
+  </main>
+  <dialog id="modal"><div class="heading"><h2 id="modalTitle"></h2><button class="icon" data-action="close" title="Закрыть" data-icon="close"></button></div><div id="body"></div></dialog>
+  <dialog id="login">
+    <img src="/assets/mark.svg" width="48" alt="">
+    <h1>MOEX Agent</h1>
+    <p>Войдите с токеном локального сервиса. Ключ GigaChat здесь вводить не нужно.</p>
+    <form id="auth"><label>Токен доступа<input id="token" autocomplete="off" type="password" required></label>
+    <p id="authError" role="alert"></p><button class="primary">Войти</button></form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

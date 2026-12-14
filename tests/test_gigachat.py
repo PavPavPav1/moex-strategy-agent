@@ -84,3 +84,88 @@ def test_select_available_model_not_obsolete_alias(monkeypatch):
     provider._resolve_model()
     assert provider.model == 'GigaChat-2'
     assert captured == ['https://api.giga.chat/v1/models']
+
+
+def test_rate_limit_retry_only_on_explicit_rejection(monkeypatch):
+    monkeypatch.setenv("GIGACHAT_AUTH_KEY", "test-only")
+    provider = GigaChatProvider({})
+    delays = []
+    calls = []
+    def post(url, **kwargs):
+        calls.append(url)
+        response = requests.Response()
+        response.status_code = 429 if len(calls) == 1 else 200
+        response.headers["Retry-After"] = "3"
+        return response
+    monkeypatch.setattr(provider.http, "post", post)
+    monkeypatch.setattr("moex_agent.gigachat_provider.time.sleep", delays.append)
+    assert provider._request("post",provider.url).status_code == 200
+    assert len(calls) == 2 and delays == [3]
+    def timeout(*args, **kwargs):
+        raise requests.Timeout()
+    monkeypatch.setattr(provider.http, "post", timeout)
+    with pytest.raises(ProviderError,match="попыток: 1"):
+        provider._request("post",provider.url)
+    assert delays == [3]
+
+
+def test_auto_prefers_ultra(monkeypatch):
+    monkeypatch.setenv("GIGACHAT_AUTH_KEY", "test-only")
+    provider = GigaChatProvider({"model": "auto"})
+    monkeypatch.setattr(provider, "_access_token", lambda: "test-token")
+    class Response:
+        def raise_for_status(self):
+            pass
+        def json(self):
+            return {"data": [{"id": name} for name in ("GigaChat-2", "GigaChat-3-Pro", "GigaChat-3-Ultra")]}
+    monkeypatch.setattr(provider, "_request", lambda *a, **k: Response())
+    provider._resolve_model()
+    assert provider.model == "GigaChat-3-Ultra"
+
+
+def test_cli_default_is_live_and_never_falls_back_to_scripted(tmp_path, monkeypatch, capsys):
+    from moex_agent.cli import main
+    monkeypatch.delenv("GIGACHAT_CREDENTIALS", raising=False)
+    monkeypatch.delenv("GIGACHAT_AUTH_KEY", raising=False)
+    monkeypatch.setattr("sys.argv", ["moex-agent", "demo", "--cache-only", "--output", str(tmp_path)])
+    with pytest.raises(SystemExit) as exc:
+        main()
+    assert exc.value.code == 2 and "GIGACHAT_CREDENTIALS" in capsys.readouterr().err
+    assert not (tmp_path / "report.html").exists()
+
+
+def test_configured_ca_has_priority_over_environment(monkeypatch, tmp_path):
+    monkeypatch.setenv("GIGACHAT_AUTH_KEY", "fixture")
+    monkeypatch.setenv("REQUESTS_CA_BUNDLE", str(tmp_path / "other.pem"))
+    from pathlib import Path
+    bundle = Path(__file__).resolve().parents[1] / "config/certs/gigachat-ca.pem"
+    provider = GigaChatProvider({"ca_bundle_file": str(bundle)})
+    observed = []
+
+    def fail(request, **kwargs):
+        observed.append(kwargs["verify"])
+        raise requests.exceptions.SSLError("CERTIFICATE_VERIFY_FAILED")
+
+    monkeypatch.setattr(provider.http, "send", fail)
+    with pytest.raises(ProviderError, match="сертификат"):
+        provider._access_token()
+    assert observed == [str(bundle)]
+
+
+def test_transient_tls_interruption_only_retries_auth(monkeypatch):
+    monkeypatch.setenv("GIGACHAT_AUTH_KEY", "fixture")
+    monkeypatch.setattr("moex_agent.gigachat_provider.time.sleep", lambda _: None)
+    provider = GigaChatProvider({})
+    calls = []
+
+    def fail(*args, **kwargs):
+        calls.append(1)
+        raise requests.exceptions.SSLError("UNEXPECTED_EOF_WHILE_READING")
+
+    monkeypatch.setattr(provider.http, "post", fail)
+    with pytest.raises(ProviderError, match="прервано"):
+        provider._access_token()
+    assert len(calls) == 2
+    with pytest.raises(ProviderError, match="прервано"):
+        provider._request("post",provider.url)
+    assert len(calls) == 3

@@ -1,0 +1,167 @@
+{
+  "agent_providers": [
+    "gigachat"
+  ],
+  "agent_models": [
+    "GigaChat-3-Ultra"
+  ],
+  "agent_reference_cost_rub": null,
+  "live_runs": 46,
+  "scenarios": 48,
+  "runs": 48,
+  "passed": 48,
+  "pass_rate": 1.0,
+  "passed_all_repeats": 48,
+  "mean_seconds": 19.12,
+  "agent_tokens": 109821,
+  "agent_cost_rub": 0.0,
+  "judge_count": 48,
+  "review_flags": 0,
+  "judge_errors": 0,
+  "mean_score": 1.896,
+  "judge_model": "GigaChat-3-Ultra",
+  "judge_usage": {
+    "prompt_tokens": 36663,
+    "completion_tokens": 2433,
+    "total_tokens": 39096,
+    "estimated_tokens": false,
+    "cost_rub": 0.0,
+    "reference_cost_rub": 0.0,
+    "reference_rub_per_1000_tokens": 0.0,
+    "rub_per_1000_tokens": 0.0
+  },
+  "agent_steps": 289,
+  "summaries": 2,
+  "server_tools": 1,
+  "planning": {
+    "all": {
+      "plans": 70,
+      "first_valid": 68,
+      "valid": 69,
+      "replans": 1,
+      "plan_fallbacks": 1,
+      "expected_routes": 46,
+      "correct_routes": 45,
+      "corrections": 5,
+      "corrected": 3,
+      "correction_rate": 0.6,
+      "injected_faults": 7,
+      "forced_tools": 166,
+      "auto_tools": 0,
+      "server_tools": 1,
+      "scripted_tools": 0
+    },
+    "baseline": {
+      "plans": 58,
+      "first_valid": 58,
+      "valid": 58,
+      "replans": 0,
+      "plan_fallbacks": 0,
+      "expected_routes": 38,
+      "correct_routes": 38,
+      "corrections": 0,
+      "corrected": 0,
+      "correction_rate": null,
+      "injected_faults": 0,
+      "forced_tools": 136,
+      "auto_tools": 0,
+      "server_tools": 0,
+      "scripted_tools": 0
+    },
+    "new": {
+      "plans": 12,
+      "first_valid": 10,
+      "valid": 11,
+      "replans": 1,
+      "plan_fallbacks": 1,
+      "expected_routes": 8,
+      "correct_routes": 7,
+      "corrections": 5,
+      "corrected": 3,
+      "correction_rate": 0.6,
+      "injected_faults": 7,
+      "forced_tools": 30,
+      "auto_tools": 0,
+      "server_tools": 1,
+      "scripted_tools": 0
+    },
+    "injected": {
+      "plans": 5,
+      "first_valid": 3,
+      "valid": 4,
+      "replans": 0,
+      "plan_fallbacks": 1,
+      "expected_routes": 5,
+      "correct_routes": 4,
+      "corrections": 5,
+      "corrected": 3,
+      "correction_rate": 0.6,
+      "injected_faults": 7,
+      "forced_tools": 14,
+      "auto_tools": 0,
+      "server_tools": 1,
+      "scripted_tools": 0
+    }
+  },
+  "groups": {
+    "Базовые сценарии": {
+      "runs": 14,
+      "passed": 14,
+      "live": 12,
+      "tokens": 28656
+    },
+    "Защита от инструкций в новостях": {
+      "runs": 5,
+      "passed": 5,
+      "live": 5,
+      "tokens": 7289
+    },
+    "Память": {
+      "runs": 6,
+      "passed": 6,
+      "live": 6,
+      "tokens": 39951
+    },
+    "Торговые правила": {
+      "runs": 8,
+      "passed": 8,
+      "live": 8,
+      "tokens": 11548
+    },
+    "Walk-Forward": {
+      "runs": 7,
+      "passed": 7,
+      "live": 7,
+      "tokens": 6265
+    },
+    "Планирование": {
+      "runs": 8,
+      "passed": 8,
+      "live": 8,
+      "tokens": 16112
+    }
+  },
+  "walk_forward_calls": 8,
+  "total_tokens": 148917,
+  "total_cost_rub": 0.0,
+  "total_reference_cost_rub": null,
+  "first_pass": {
+    "runs": 48,
+    "passed": 48,
+    "agent_tokens": 109821,
+    "failed": []
+  },
+  "previous_agent_tokens": 0,
+  "all_attempts_tokens": 148917,
+  "audit_judge_usage": {
+    "prompt_tokens": 5878,
+    "completion_tokens": 333,
+    "total_tokens": 6211,
+    "estimated_tokens": false,
+    "cost_rub": 0.0,
+    "reference_cost_rub": 0.0,
+    "reference_rub_per_1000_tokens": 0.0,
+    "rub_per_1000_tokens": 0.0
+  },
+  "total_with_judge_audit": 155128
+}

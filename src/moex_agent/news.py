@@ -1,3 +1,4 @@
+from io import BytesIO
 import json
 import re
 from datetime import date, datetime
@@ -80,7 +81,7 @@ class NewsClient:
             try:
                 response = self.http.get(source["url"], timeout=self.timeout_seconds)
                 response.raise_for_status()
-                parsed = feedparser.loads(response.content)
+                parsed = feedparser.parse(BytesIO(response.content))
                 if parsed.bozo and not parsed.entries:
                     raise ValueError("RSS не разобран")
                 for entry in parsed.entries[:100]:

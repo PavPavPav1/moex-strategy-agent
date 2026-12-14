@@ -1,0 +1,362 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Трассировка решений · MOEX Strategy Agent</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#142c40;font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,94%);margin:32px auto}header{background:#102f45;color:white;padding:28px;border-radius:18px}
+small{font-size:12px;letter-spacing:1.5px;font-weight:650}header small{color:#83e5cf}h1{font-size:clamp(24px,4vw,36px);margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:24px}
+.grid div{border-top:1px solid #537084;padding-top:10px;font-size:13px;color:#c7dce9}.grid b{display:block;color:white;font-size:22px}
+article{background:white;border:1px solid #dfe7ed;border-radius:14px;padding:20px;margin-top:14px;overflow-wrap:anywhere}
+h2{font-size:19px;margin:6px 0}article small{color:#096651}.warn small,.warn li{color:#953d13}
+span{display:inline-block;background:#edf3f7;padding:3px 9px;border-radius:6px;margin:2px;font-size:14px}
+p{margin:5px 0 12px;color:#41566a}ul{padding-left:22px;margin:10px 0;color:#195a51}
+details{margin-top:12px;border-top:1px solid #dae5eb;padding-top:10px}summary{cursor:pointer;color:#285d88;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f8;padding:12px;font-size:13px;border-radius:8px}
+footer{padding:22px 4px;color:#526677;font-size:14px} @media print{article{break-inside:avoid}main{width:100%}}
+</style>
+    <main><header><small>MOEX STRATEGY AGENT · ЗАВЕРШЕНО</small>
+    <h1>Трассировка решений</h1>GigaChat-3-Ultra
+    <div class="grid"><div>Этапы<b>6</b></div><div>Время<b>3.03 с</b></div>
+    <div>Токены<b>2,285</b></div><div>По тарифу<b>0 ₽</b></div></div></header>
+    <footer>Причины сформированы по состоянию системы и проверкам. Стоимость рассчитана по ставке
+    0 ₽ за 1 000 токенов.</footer>
+    <article class="ok">
+    <small>ШАГ 00 </small>
+    <h2>Подготовка контекста</h2><p>Для продолжения диалога восстановлены данные сессии.</p>
+    <span>1 мс</span><span>Токены · 0</span><span>0 ₽</span>
+    <ul></ul><details><summary>Аргументы, результаты и события</summary><pre>[
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:20:59.048804+00:00&quot;,
+    &quot;trace_id&quot;: &quot;1d808afa9afe4f35bfa7170b808f9bcc&quot;,
+    &quot;elapsed_ms&quot;: 1,
+    &quot;event&quot;: &quot;memory_context&quot;,
+    &quot;step&quot;: 0,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;recent_turns&quot;: 1,
+    &quot;versions&quot;: 1,
+    &quot;summary_chars&quot;: 0,
+    &quot;decision_reason&quot;: &quot;Для продолжения диалога восстановлены данные сессии.&quot;
+  }
+]</pre></details></article><article class="warn">
+    <small>ШАГ 01  · ВНИМАНИЕ</small>
+    <h2>Выбрать план</h2><p>История запрошена как запасной вариант. Сначала нужно сравнить версии.</p>
+    <span>720 мс</span><span>Токены · 300</span><span>0 ₽</span>
+    <ul><li>Вход 287 · выход 13 · 713 мс</li><li>Формат, цель или порядок шагов не соответствует разрешённым маршрутам.</li></ul><details><summary>Аргументы, результаты и события</summary><pre>[
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:20:59.768127+00:00&quot;,
+    &quot;trace_id&quot;: &quot;1d808afa9afe4f35bfa7170b808f9bcc&quot;,
+    &quot;elapsed_ms&quot;: 720,
+    &quot;event&quot;: &quot;model_step&quot;,
+    &quot;step&quot;: 1,
+    &quot;tokens&quot;: 300,
+    &quot;cost_rub&quot;: 0.0,
+    &quot;purpose&quot;: &quot;plan&quot;,
+    &quot;usage&quot;: {
+      &quot;prompt_tokens&quot;: 287,
+      &quot;completion_tokens&quot;: 13,
+      &quot;total_tokens&quot;: 300,
+      &quot;estimated_tokens&quot;: false,
+      &quot;cost_rub&quot;: 0.0,
+      &quot;reference_cost_rub&quot;: 0.0,
+      &quot;reference_rub_per_1000_tokens&quot;: 0.0,
+      &quot;rub_per_1000_tokens&quot;: 0.0
+    },
+    &quot;calls&quot;: [],
+    &quot;decision_reason&quot;: &quot;История запрошена как запасной вариант. Сначала нужно сравнить версии.&quot;,
+    &quot;duration_ms&quot;: 713,
+    &quot;result&quot;: &quot;text&quot;,
+    &quot;available&quot;: [],
+    &quot;forced&quot;: null
+  },
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:20:59.768699+00:00&quot;,
+    &quot;trace_id&quot;: &quot;1d808afa9afe4f35bfa7170b808f9bcc&quot;,
+    &quot;elapsed_ms&quot;: 721,
+    &quot;event&quot;: &quot;plan&quot;,
+    &quot;step&quot;: 1,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;allowed&quot;: [
+      &quot;compare&quot;
+    ],
+    &quot;valid&quot;: false,
+    &quot;attempt&quot;: 1,
+    &quot;replan&quot;: false,
+    &quot;goal&quot;: null,
+    &quot;steps&quot;: [],
+    &quot;decision_reason&quot;: &quot;Формат, цель или порядок шагов не соответствует разрешённым маршрутам.&quot;
+  }
+]</pre></details></article><article class="ok">
+    <small>ШАГ 02 </small>
+    <h2>Выбрать план</h2><p>Предыдущий ответ отклонён. Неверная цель, формат или порядок. Скопируй один объект allowed целиком, не сокращая steps. Запрошено сопоставление метрик сохранённых версий.</p>
+    <span>414 мс</span><span>Токены · 264</span><span>0 ₽</span>
+    <ul><li>Вход 250 · выход 14 · 412 мс</li><li>План принят · compare_strategies</li></ul><details><summary>Аргументы, результаты и события</summary><pre>[
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:21:00.181571+00:00&quot;,
+    &quot;trace_id&quot;: &quot;1d808afa9afe4f35bfa7170b808f9bcc&quot;,
+    &quot;elapsed_ms&quot;: 1134,
+    &quot;event&quot;: &quot;model_step&quot;,
+    &quot;step&quot;: 2,
+    &quot;tokens&quot;: 264,
+    &quot;cost_rub&quot;: 0.0,
+    &quot;purpose&quot;: &quot;plan&quot;,
+    &quot;usage&quot;: {
+      &quot;prompt_tokens&quot;: 250,
+      &quot;completion_tokens&quot;: 14,
+      &quot;total_tokens&quot;: 264,
+      &quot;estimated_tokens&quot;: false,
+      &quot;cost_rub&quot;: 0.0,
+      &quot;reference_cost_rub&quot;: 0.0,
+      &quot;reference_rub_per_1000_tokens&quot;: 0.0,
+      &quot;rub_per_1000_tokens&quot;: 0.0
+    },
+    &quot;calls&quot;: [],
+    &quot;decision_reason&quot;: &quot;Предыдущий ответ отклонён. Неверная цель, формат или порядок. Скопируй один объект allowed целиком, не сокращая steps.&quot;,
+    &quot;duration_ms&quot;: 412,
+    &quot;result&quot;: &quot;text&quot;,
+    &quot;available&quot;: [],
+    &quot;forced&quot;: null
+  },
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:21:00.183317+00:00&quot;,
+    &quot;trace_id&quot;: &quot;1d808afa9afe4f35bfa7170b808f9bcc&quot;,
+    &quot;elapsed_ms&quot;: 1135,
+    &quot;event&quot;: &quot;plan&quot;,
+    &quot;step&quot;: 2,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;allowed&quot;: [
+      &quot;compare&quot;
+    ],
+    &quot;valid&quot;: true,
+    &quot;attempt&quot;: 2,
+    &quot;replan&quot;: false,
+    &quot;goal&quot;: &quot;compare&quot;,
+    &quot;steps&quot;: [
+      &quot;compare_strategies&quot;
+    ],
+    &quot;decision_reason&quot;: &quot;Запрошено сопоставление метрик сохранённых версий.&quot;
+  }
+]</pre></details></article><article class="warn">
+    <small>ШАГ 03  · ВНИМАНИЕ</small>
+    <h2>Сравнить версии</h2><p>В сессии сохранено версий — 1. Для запроса достаточно прочитать готовые расчёты.</p>
+    <span>815 мс</span><span>Токены · 744</span><span>0 ₽</span>
+    <ul><li>Вход 684 · выход 60 · 753 мс</li><li>compare_strategies · по имени</li><li>Попытка 1 · Версия №2 отсутствует в этой сессии. · 1 мс</li></ul><details><summary>Аргументы, результаты и события</summary><pre>[
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:21:00.989167+00:00&quot;,
+    &quot;trace_id&quot;: &quot;1d808afa9afe4f35bfa7170b808f9bcc&quot;,
+    &quot;elapsed_ms&quot;: 1941,
+    &quot;event&quot;: &quot;model_step&quot;,
+    &quot;step&quot;: 3,
+    &quot;tokens&quot;: 744,
+    &quot;cost_rub&quot;: 0.0,
+    &quot;purpose&quot;: &quot;compare_strategies&quot;,
+    &quot;usage&quot;: {
+      &quot;prompt_tokens&quot;: 684,
+      &quot;completion_tokens&quot;: 60,
+      &quot;total_tokens&quot;: 744,
+      &quot;estimated_tokens&quot;: false,
+      &quot;cost_rub&quot;: 0.0,
+      &quot;reference_cost_rub&quot;: 0.0,
+      &quot;reference_rub_per_1000_tokens&quot;: 0.0,
+      &quot;rub_per_1000_tokens&quot;: 0.0
+    },
+    &quot;calls&quot;: [
+      &quot;compare_strategies&quot;
+    ],
+    &quot;decision_reason&quot;: &quot;В сессии сохранено версий — 1. Для запроса достаточно прочитать готовые расчёты.&quot;,
+    &quot;duration_ms&quot;: 753,
+    &quot;result&quot;: &quot;tool_calls&quot;,
+    &quot;available&quot;: [
+      &quot;compare_strategies&quot;
+    ],
+    &quot;forced&quot;: &quot;compare_strategies&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:21:00.990332+00:00&quot;,
+    &quot;trace_id&quot;: &quot;1d808afa9afe4f35bfa7170b808f9bcc&quot;,
+    &quot;elapsed_ms&quot;: 1942,
+    &quot;event&quot;: &quot;dispatch&quot;,
+    &quot;step&quot;: 3,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;tool&quot;: &quot;compare_strategies&quot;,
+    &quot;origin&quot;: &quot;forced&quot;,
+    &quot;decision_reason&quot;: &quot;Текущий шаг плана разрешает одну функцию. Аргументы прошли проверку.&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:21:00.998431+00:00&quot;,
+    &quot;trace_id&quot;: &quot;1d808afa9afe4f35bfa7170b808f9bcc&quot;,
+    &quot;elapsed_ms&quot;: 1950,
+    &quot;event&quot;: &quot;tool_error&quot;,
+    &quot;step&quot;: 3,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;duration_ms&quot;: 1,
+    &quot;tool&quot;: &quot;compare_strategies&quot;,
+    &quot;args&quot;: {
+      &quot;metric&quot;: &quot;both&quot;,
+      &quot;versions&quot;: [
+        1,
+        2
+      ]
+    },
+    &quot;attempt&quot;: 1,
+    &quot;error&quot;: {
+      &quot;type&quot;: &quot;validation&quot;,
+      &quot;message&quot;: &quot;Версия №2 отсутствует в этой сессии.&quot;,
+      &quot;hint&quot;: &quot;Посмотрите историю и уточните версию или параметры.&quot;,
+      &quot;retryable&quot;: false
+    },
+    &quot;will_retry&quot;: false,
+    &quot;decision_reason&quot;: &quot;Ошибка не допускает дальнейших технических повторов.&quot;
+  }
+]</pre></details></article><article class="ok">
+    <small>ШАГ 04 </small>
+    <h2>Пересмотреть план</h2><p>Сравнение вернуло ошибку валидации. Пользователь предусмотрел альтернативу с историей. Сохранённые расчёты доступны без повторного запуска.</p>
+    <span>460 мс</span><span>Токены · 246</span><span>0 ₽</span>
+    <ul><li>Вход 232 · выход 14 · 458 мс</li><li>План принят · get_strategy_history</li></ul><details><summary>Аргументы, результаты и события</summary><pre>[
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:21:01.457676+00:00&quot;,
+    &quot;trace_id&quot;: &quot;1d808afa9afe4f35bfa7170b808f9bcc&quot;,
+    &quot;elapsed_ms&quot;: 2410,
+    &quot;event&quot;: &quot;model_step&quot;,
+    &quot;step&quot;: 4,
+    &quot;tokens&quot;: 246,
+    &quot;cost_rub&quot;: 0.0,
+    &quot;purpose&quot;: &quot;replan&quot;,
+    &quot;usage&quot;: {
+      &quot;prompt_tokens&quot;: 232,
+      &quot;completion_tokens&quot;: 14,
+      &quot;total_tokens&quot;: 246,
+      &quot;estimated_tokens&quot;: false,
+      &quot;cost_rub&quot;: 0.0,
+      &quot;reference_cost_rub&quot;: 0.0,
+      &quot;reference_rub_per_1000_tokens&quot;: 0.0,
+      &quot;rub_per_1000_tokens&quot;: 0.0
+    },
+    &quot;calls&quot;: [],
+    &quot;decision_reason&quot;: &quot;Сравнение вернуло ошибку валидации. Пользователь предусмотрел альтернативу с историей.&quot;,
+    &quot;duration_ms&quot;: 458,
+    &quot;result&quot;: &quot;text&quot;,
+    &quot;available&quot;: [],
+    &quot;forced&quot;: null
+  },
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:21:01.458330+00:00&quot;,
+    &quot;trace_id&quot;: &quot;1d808afa9afe4f35bfa7170b808f9bcc&quot;,
+    &quot;elapsed_ms&quot;: 2410,
+    &quot;event&quot;: &quot;plan&quot;,
+    &quot;step&quot;: 4,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;allowed&quot;: [
+      &quot;stop&quot;,
+      &quot;history&quot;
+    ],
+    &quot;valid&quot;: true,
+    &quot;attempt&quot;: 1,
+    &quot;replan&quot;: true,
+    &quot;goal&quot;: &quot;history&quot;,
+    &quot;steps&quot;: [
+      &quot;get_strategy_history&quot;
+    ],
+    &quot;decision_reason&quot;: &quot;Сохранённые расчёты доступны без повторного запуска.&quot;
+  }
+]</pre></details></article><article class="ok">
+    <small>ШАГ 05 </small>
+    <h2>Показать историю расчётов</h2><p>В сессии сохранено версий — 1. Для запроса достаточно прочитать готовые расчёты.</p>
+    <span>621 мс</span><span>Токены · 731</span><span>0 ₽</span>
+    <ul><li>Вход 674 · выход 57 · 607 мс</li><li>get_strategy_history · по имени</li><li>Попытка 1 · Выполнено · 1 мс</li></ul><details><summary>Аргументы, результаты и события</summary><pre>[
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:21:02.076307+00:00&quot;,
+    &quot;trace_id&quot;: &quot;1d808afa9afe4f35bfa7170b808f9bcc&quot;,
+    &quot;elapsed_ms&quot;: 3028,
+    &quot;event&quot;: &quot;model_step&quot;,
+    &quot;step&quot;: 5,
+    &quot;tokens&quot;: 731,
+    &quot;cost_rub&quot;: 0.0,
+    &quot;purpose&quot;: &quot;get_strategy_history&quot;,
+    &quot;usage&quot;: {
+      &quot;prompt_tokens&quot;: 674,
+      &quot;completion_tokens&quot;: 57,
+      &quot;total_tokens&quot;: 731,
+      &quot;estimated_tokens&quot;: false,
+      &quot;cost_rub&quot;: 0.0,
+      &quot;reference_cost_rub&quot;: 0.0,
+      &quot;reference_rub_per_1000_tokens&quot;: 0.0,
+      &quot;rub_per_1000_tokens&quot;: 0.0
+    },
+    &quot;calls&quot;: [
+      &quot;get_strategy_history&quot;
+    ],
+    &quot;decision_reason&quot;: &quot;В сессии сохранено версий — 1. Для запроса достаточно прочитать готовые расчёты.&quot;,
+    &quot;duration_ms&quot;: 607,
+    &quot;result&quot;: &quot;tool_calls&quot;,
+    &quot;available&quot;: [
+      &quot;get_strategy_history&quot;
+    ],
+    &quot;forced&quot;: &quot;get_strategy_history&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:21:02.077197+00:00&quot;,
+    &quot;trace_id&quot;: &quot;1d808afa9afe4f35bfa7170b808f9bcc&quot;,
+    &quot;elapsed_ms&quot;: 3029,
+    &quot;event&quot;: &quot;dispatch&quot;,
+    &quot;step&quot;: 5,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;tool&quot;: &quot;get_strategy_history&quot;,
+    &quot;origin&quot;: &quot;forced&quot;,
+    &quot;decision_reason&quot;: &quot;Текущий шаг плана разрешает одну функцию. Аргументы прошли проверку.&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:21:02.078393+00:00&quot;,
+    &quot;trace_id&quot;: &quot;1d808afa9afe4f35bfa7170b808f9bcc&quot;,
+    &quot;elapsed_ms&quot;: 3030,
+    &quot;event&quot;: &quot;tool_result&quot;,
+    &quot;step&quot;: 5,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;duration_ms&quot;: 1,
+    &quot;tool&quot;: &quot;get_strategy_history&quot;,
+    &quot;args&quot;: {
+      &quot;before&quot;: 0,
+      &quot;limit&quot;: 10
+    },
+    &quot;attempt&quot;: 1,
+    &quot;result_chars&quot;: 339,
+    &quot;error&quot;: null,
+    &quot;result&quot;: {
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;versions&quot;: [
+        {
+          &quot;version&quot;: 1,
+          &quot;strategy&quot;: {
+            &quot;ticker&quot;: &quot;SBER&quot;,
+            &quot;date_from&quot;: &quot;2024-01-01&quot;,
+            &quot;date_to&quot;: &quot;2025-12-31&quot;,
+            &quot;rules&quot;: null,
+            &quot;fast_window&quot;: 20,
+            &quot;slow_window&quot;: 50,
+            &quot;initial_capital_rub&quot;: 750000.0,
+            &quot;fee_bps&quot;: 7.0,
+            &quot;interval&quot;: 24
+          },
+          &quot;total_return_pct&quot;: -2.6682,
+          &quot;max_drawdown_pct&quot;: -15.5879,
+          &quot;closed_trades&quot;: 7
+        }
+      ],
+      &quot;total&quot;: 1
+    },
+    &quot;decision_reason&quot;: &quot;Инструмент завершил работу и вернул результат.&quot;
+  }
+]</pre></details></article>
+    <article><details><summary>Итоговый ответ</summary><pre>Сравнение невозможно. Версия №2 отсутствует в этой сессии.
+Успешных расчётов в сессии: 1.
+№1 · SBER SMA 20/50 · Long, 2024-01-01 — 2025-12-31, капитал 750000.00 ₽, комиссия 7 б.п. Доходность -2.67%, максимальная просадка -15.59%, сделок 7.
+Это исследование на исторических данных, а не инвестиционная рекомендация. Прошлая доходность не гарантирует будущую. Результат чувствителен к допущениям, комиссиям, налогам, ликвидности и качеству данных.</pre></details></article>
+    <footer>Запуск 1d808afa9afe4f35bfa7170b808f9bcc · Журнал может содержать данные диалога.</footer></main></html>

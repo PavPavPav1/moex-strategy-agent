@@ -1,16 +1,82 @@
 [
   {
     "name": "formalize_strategy",
-    "description": "Формализует long-only стратегию пересечения двух SMA из естественного языка. Используй первым для запроса на бэктест. Не используй для произвольных индикаторов, шорта, плеча, стопов. Возвращает проверенную спецификацию и явные допущения.",
+    "description": "Формализует правила входа и выхода для лонга и шорта из текста пользователя. Поддержаны SMA, EMA, RSI, цена закрытия, И и ИЛИ. Используй первым для запроса на бэктест. Передавай текст полностью. Плечо и стопы не поддерживаются. Возвращает проверенную спецификацию и явные допущения.",
     "arguments": {
       "additionalProperties": false,
       "properties": {
         "text": {
-          "description": "Стратегия на русском или английском: тикер, период, SMA, капитал и комиссия",
+          "description": "Запрос пользователя",
           "maxLength": 2000,
-          "minLength": 10,
+          "minLength": 1,
           "title": "Text",
           "type": "string"
+        },
+        "base_version": {
+          "default": null,
+          "description": "Номер исходного расчёта",
+          "minimum": 1,
+          "title": "Base Version",
+          "type": "integer"
+        },
+        "ticker": {
+          "default": null,
+          "maxLength": 12,
+          "title": "Ticker",
+          "type": "string"
+        },
+        "fast_window": {
+          "default": null,
+          "maximum": 100,
+          "minimum": 2,
+          "title": "Fast Window",
+          "type": "integer"
+        },
+        "slow_window": {
+          "default": null,
+          "maximum": 250,
+          "minimum": 3,
+          "title": "Slow Window",
+          "type": "integer"
+        },
+        "date_from": {
+          "default": null,
+          "description": "YYYY-MM-DD",
+          "title": "Date From",
+          "type": "string"
+        },
+        "date_to": {
+          "default": null,
+          "description": "YYYY-MM-DD",
+          "title": "Date To",
+          "type": "string"
+        },
+        "initial_capital_rub": {
+          "default": null,
+          "exclusiveMinimum": 0,
+          "title": "Initial Capital Rub",
+          "type": "number"
+        },
+        "fee_bps": {
+          "default": null,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Fee Bps",
+          "type": "number"
+        },
+        "capital_factor": {
+          "default": null,
+          "exclusiveMinimum": 0,
+          "maximum": 100000,
+          "title": "Capital Factor",
+          "type": "number"
+        },
+        "fee_factor": {
+          "default": null,
+          "exclusiveMinimum": 0,
+          "maximum": 100000,
+          "title": "Fee Factor",
+          "type": "number"
         }
       },
       "required": [
@@ -71,5 +137,173 @@
     "errors": "missing_state, timeout, feed_error, not_found",
     "type": "read_only",
     "failure_policy": "Ошибка одной ленты фиксируется и не отменяет остальные; сетевой сбой может использовать маркированный снапшот"
+  },
+  {
+    "name": "get_strategy_history",
+    "description": "Покажи список уже выполненных расчётов текущей сессии с номерами, параметрами и метриками.",
+    "arguments": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "default": 10,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "before": {
+          "default": 0,
+          "description": "Версии до этого номера, 0 означает последние",
+          "minimum": 0,
+          "title": "Before",
+          "type": "integer"
+        }
+      },
+      "title": "HistoryArgs",
+      "type": "object"
+    },
+    "not_from_model": "Владелец и версии определяются сервисом",
+    "result_and_limit": "До 20 версий за раз",
+    "errors": "validation",
+    "type": "read_only",
+    "failure_policy": "До двух технических повторов только для retryable-ошибок; затем структурированная ошибка"
+  },
+  {
+    "name": "compare_strategies",
+    "description": "Сравни результаты по доходности и глубине просадки для указанных номеров версий.",
+    "arguments": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "default": "both",
+          "description": "Главный критерий пользователя из запроса или резюме. Просадка — drawdown, доходность — return.",
+          "enum": [
+            "drawdown",
+            "return",
+            "both"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "versions": {
+          "description": "Номера версий для сравнения, по умолчанию последние две",
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 6,
+          "title": "Versions",
+          "type": "array"
+        }
+      },
+      "title": "CompareArgs",
+      "type": "object"
+    },
+    "not_from_model": "Метрики из SQLite только для этой сессии",
+    "result_and_limit": "От 2 до 6 версий",
+    "errors": "validation",
+    "type": "read_only",
+    "failure_policy": "До двух технических повторов только для retryable-ошибок; затем структурированная ошибка"
+  },
+  {
+    "name": "walk_forward",
+    "description": "Подбери периоды SMA, EMA или RSI методом Walk-Forward. Передавай только явно названные номер версии, длины обучения и теста в сессиях и критерий.",
+    "arguments": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Номер исходной версии из сессии, если указан",
+          "title": "Version"
+        },
+        "train": {
+          "anyOf": [
+            {
+              "maximum": 756,
+              "minimum": 40,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Сессий обучения",
+          "title": "Train"
+        },
+        "test": {
+          "anyOf": [
+            {
+              "maximum": 252,
+              "minimum": 10,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Сессий проверки",
+          "title": "Test"
+        },
+        "objective": {
+          "anyOf": [
+            {
+              "enum": [
+                "return",
+                "drawdown",
+                "sharpe"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Критерий для обучающего окна",
+          "title": "Objective"
+        }
+      },
+      "title": "WalkForwardArgs",
+      "type": "object"
+    },
+    "not_from_model": "Котировки, правила, диапазоны сетки, границы окон, комиссии и сверка определяются сервером",
+    "result_and_limit": "Не более 27 сочетаний и 20 окон. Полный протокол сохраняется в JSON.",
+    "errors": "validation, insufficient_data, not_found, crosscheck_failed, timeout",
+    "type": "read_only",
+    "failure_policy": "До двух технических повторов только для retryable-ошибок; затем структурированная ошибка"
+  },
+  {
+    "name": "save_strategy",
+    "description": "Сохранить подтверждённую версию стратегии в личный каталог через POST /confirm.",
+    "arguments": {
+      "additionalProperties": false,
+      "properties": {
+        "action_id": {
+          "format": "uuid",
+          "title": "Action Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action_id"
+      ],
+      "title": "SaveArgs",
+      "type": "object"
+    },
+    "not_from_model": "Сервер проверяет владельца, сессию, срок и неизменяемый снимок из SQLite.",
+    "result_and_limit": "Одна запись каталога с идентификатором и временем сохранения.",
+    "errors": "validation, action_not_found, action_expired, session_busy, session_not_found",
+    "type": "action",
+    "failure_policy": "Только подтверждение владельцем. Повтор action_id возвращает ту же запись."
   }
 ]

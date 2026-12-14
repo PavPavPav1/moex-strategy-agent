@@ -12,5 +12,12 @@
   "data_dir": "data",
   "output_dir": "reports/demo_sber",
   "rss_sources_file": "config/rss_sources.json",
-  "news_enabled": false
+  "news_enabled": true,
+  "news_required": true,
+  "model_max_tokens": 1024,
+  "max_total_tokens": 50000,
+  "max_cost_rub": 50,
+  "rub_per_1000_tokens": 0,
+  "moex_ca_bundle": "config/certs/gigachat-ca.pem",
+  "memory_recent_turns": 4
 }

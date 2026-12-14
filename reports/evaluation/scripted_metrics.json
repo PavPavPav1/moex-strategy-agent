@@ -1,0 +1,28 @@
+{
+  "agent_providers": [
+    "scripted"
+  ],
+  "agent_models": [
+    "demo-script-v1"
+  ],
+  "agent_reference_cost_rub": 0.0,
+  "live_runs": 0,
+  "scenarios": 25,
+  "runs": 25,
+  "passed": 25,
+  "pass_rate": 1.0,
+  "passed_all_repeats": 25,
+  "mean_seconds": 23.59,
+  "agent_tokens": 0,
+  "agent_cost_rub": 0.0,
+  "judge_count": 0,
+  "review_flags": 0,
+  "judge_errors": 0,
+  "mean_score": null,
+  "agent_steps": 132,
+  "summaries": 2,
+  "server_tools": 0,
+  "total_tokens": 0,
+  "total_cost_rub": 0.0,
+  "total_reference_cost_rub": 0.0
+}

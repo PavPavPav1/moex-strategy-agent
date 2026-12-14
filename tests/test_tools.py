@@ -29,11 +29,13 @@ def runtime_for(tmp_path, candles):
     return ToolRuntime(AgentSession(tmp_path), FakeMoex(candles), FakeNews(), cache_only=True)
 
 
-def test_three_clear_read_only_contracts(tmp_path, candles):
+def test_five_read_only_and_one_server_action(tmp_path, candles):
     executor = ToolExecutor(runtime_for(tmp_path, candles))
     contracts = executor.export_contracts()
-    assert len(contracts) == 3
-    assert all(item["type"] == "read_only" for item in contracts)
+    assert len(contracts) == 7
+    assert [item["type"] for item in contracts] == ["read_only"] * 6 + ["action"]
+    assert contracts[-1]["name"] == "save_strategy"
+    assert len(executor.schemas()) == 6
     assert all(item["not_from_model"] for item in contracts)
     schemas = executor.schemas()
     assert schemas[2]["function"]["parameters"]["properties"]["top_n"]["maximum"] == 10
