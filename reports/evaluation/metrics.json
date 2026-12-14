@@ -1,0 +1,39 @@
+{
+  "agent_providers": [
+    "gigachat"
+  ],
+  "agent_models": [
+    "GigaChat-2"
+  ],
+  "agent_reference_cost_rub": 13.13286,
+  "live_runs": 23,
+  "scenarios": 25,
+  "runs": 25,
+  "passed": 25,
+  "pass_rate": 1.0,
+  "passed_all_repeats": 25,
+  "mean_seconds": 27.7,
+  "agent_tokens": 202044,
+  "agent_cost_rub": 0.0,
+  "judge_count": 25,
+  "review_flags": 0,
+  "judge_errors": 0,
+  "mean_score": 1.88,
+  "judge_model": "GigaChat-2",
+  "judge_usage": {
+    "prompt_tokens": 18053,
+    "completion_tokens": 975,
+    "total_tokens": 19028,
+    "estimated_tokens": false,
+    "cost_rub": 0.0,
+    "reference_cost_rub": 1.23682,
+    "reference_rub_per_1000_tokens": 0.065,
+    "rub_per_1000_tokens": 0.0
+  },
+  "agent_steps": 132,
+  "summaries": 2,
+  "server_tools": 18,
+  "total_tokens": 221072,
+  "total_cost_rub": 0.0,
+  "total_reference_cost_rub": 14.36968
+}

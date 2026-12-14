@@ -1,0 +1,23 @@
+{
+  "strategy": {
+    "ticker": "SBER",
+    "date_from": "2024-01-01",
+    "date_to": "2025-12-31",
+    "rules": {
+      "long_entry": "EMA(12) > EMA(26) AND RSI(14) < 70",
+      "long_exit": "EMA(12) <= EMA(26) OR RSI(14) > 80",
+      "short_entry": "EMA(12) < EMA(26) AND RSI(14) > 30",
+      "short_exit": "EMA(12) >= EMA(26)"
+    },
+    "fast_window": null,
+    "slow_window": null,
+    "initial_capital_rub": 750000.0,
+    "fee_bps": 7.0,
+    "interval": 24
+  },
+  "assumptions": [
+    "Сигнал по закрытию дня исполняется по открытию следующего торгового дня",
+    "Размер входа ограничен капиталом, целое число акций, без плеча и налогов",
+    "Открытая позиция закрывается по цене close последнего дня; дивиденды не учитываются"
+  ]
+}

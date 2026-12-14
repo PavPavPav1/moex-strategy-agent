@@ -1,0 +1,143 @@
+[
+  {
+    "model": "GigaChat-2",
+    "provider": "gigachat",
+    "usage": {
+      "prompt_tokens": 5678,
+      "completion_tokens": 737,
+      "total_tokens": 6415,
+      "estimated_tokens": false,
+      "cost_rub": 0.0,
+      "reference_cost_rub": 0.416975,
+      "reference_rub_per_1000_tokens": 0.065,
+      "rub_per_1000_tokens": 0.0
+    },
+    "status": "completed",
+    "steps": [
+      {
+        "event": "model_step",
+        "step": 1,
+        "calls": [
+          "formalize_strategy"
+        ]
+      },
+      {
+        "event": "tool_result",
+        "step": 1,
+        "tool": "formalize_strategy"
+      },
+      {
+        "event": "model_step",
+        "step": 2,
+        "calls": [
+          "backtest_moex_strategy"
+        ]
+      },
+      {
+        "event": "tool_result",
+        "step": 2,
+        "tool": "backtest_moex_strategy"
+      },
+      {
+        "event": "model_step",
+        "step": 3,
+        "calls": []
+      },
+      {
+        "event": "tool_result",
+        "step": 3,
+        "tool": "link_price_moves_to_news"
+      },
+      {
+        "event": "model_step",
+        "step": 4,
+        "calls": []
+      }
+    ]
+  },
+  {
+    "model": "GigaChat-2",
+    "provider": "gigachat",
+    "usage": {
+      "prompt_tokens": 4944,
+      "completion_tokens": 431,
+      "total_tokens": 5375,
+      "estimated_tokens": false,
+      "cost_rub": 0.0,
+      "reference_cost_rub": 0.349375,
+      "reference_rub_per_1000_tokens": 0.065,
+      "rub_per_1000_tokens": 0.0
+    },
+    "status": "completed",
+    "steps": [
+      {
+        "event": "model_step",
+        "step": 1,
+        "calls": [
+          "formalize_strategy"
+        ]
+      },
+      {
+        "event": "tool_result",
+        "step": 1,
+        "tool": "formalize_strategy"
+      },
+      {
+        "event": "model_step",
+        "step": 2,
+        "calls": []
+      },
+      {
+        "event": "tool_result",
+        "step": 2,
+        "tool": "backtest_moex_strategy"
+      },
+      {
+        "event": "model_step",
+        "step": 3,
+        "calls": [
+          "link_price_moves_to_news"
+        ]
+      },
+      {
+        "event": "tool_result",
+        "step": 3,
+        "tool": "link_price_moves_to_news"
+      },
+      {
+        "event": "model_step",
+        "step": 4,
+        "calls": []
+      }
+    ]
+  },
+  {
+    "model": "GigaChat-2",
+    "provider": "gigachat",
+    "usage": {
+      "prompt_tokens": 2428,
+      "completion_tokens": 47,
+      "total_tokens": 2475,
+      "estimated_tokens": false,
+      "cost_rub": 0.0,
+      "reference_cost_rub": 0.160875,
+      "reference_rub_per_1000_tokens": 0.065,
+      "rub_per_1000_tokens": 0.0
+    },
+    "status": "completed",
+    "steps": [
+      {
+        "event": "model_step",
+        "step": 1,
+        "calls": [
+          "compare_strategies"
+        ]
+      },
+      {
+        "event": "tool_result",
+        "step": 1,
+        "tool": "compare_strategies"
+      }
+    ]
+  }
+]

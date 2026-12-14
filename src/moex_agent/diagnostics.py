@@ -10,13 +10,13 @@ def build_diagnostics(result: Dict[str, Any]) -> Dict[str, Any]:
         weaknesses.append({
             "area": "Доходность",
             "evidence": f"Стратегия отстала от «купить и держать» на {abs(metrics['excess_return_pp']):.2f} п.п.",
-            "interpretation": "Смена режима по SMA не компенсировала пропущенные движения и издержки на выбранном периоде.",
+            "interpretation": "Сопоставьте периоды открытых позиций с динамикой цены и расходами на комиссии.",
         })
     if metrics["max_drawdown_pct"] <= -15:
         weaknesses.append({
             "area": "Риск",
             "evidence": f"Максимальная просадка {metrics['max_drawdown_pct']:.2f}% ({metrics['max_drawdown_peak']} → {metrics['max_drawdown_trough']}).",
-            "interpretation": "Даже выход в денежные средства не исключил существенного снижения капитала.",
+            "interpretation": "На этом отрезке капитал существенно снизился относительно предыдущего пика.",
         })
     if metrics["closed_trades"] < 5:
         weaknesses.append({
@@ -28,7 +28,7 @@ def build_diagnostics(result: Dict[str, Any]) -> Dict[str, Any]:
         weaknesses.append({
             "area": "Качество сигналов",
             "evidence": f"Прибыльны только {metrics['win_rate_pct']:.2f}% закрытых сделок.",
-            "interpretation": "На боковых участках пересечения SMA могут давать повторные убыточные входы и выходы.",
+            "interpretation": "На боковых участках сигналы могут давать повторные убыточные входы и выходы.",
         })
     if metrics["sharpe_rf0"] is not None and metrics["sharpe_rf0"] < 0.5:
         weaknesses.append({

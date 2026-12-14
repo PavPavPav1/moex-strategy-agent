@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "implementation": "pandas rolling + NumPy targets + отдельный денежный цикл",
+  "sessions_compared": 510,
+  "max_abs_equity_difference_rub": 0.0,
+  "max_abs_trade_pnl_difference_rub": 0.0,
+  "return_difference_pp": 8.7e-07,
+  "drawdown_difference_pp": 1.81e-05,
+  "trade_fields_match": true,
+  "trade_mismatch_count": 0,
+  "trade_mismatches": [],
+  "primary_trades": 21,
+  "independent_trades": 21,
+  "tolerance_rub": 0.01,
+  "primary_equity_sha256": "a5a92cec62bc1d7997b3b16689942636e838393557a1885fd6b28feedc27c982"
+}

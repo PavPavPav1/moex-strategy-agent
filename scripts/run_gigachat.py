@@ -10,7 +10,7 @@ sys.path.insert(0, str(root / 'src'))
 from moex_agent.cli import main
 from moex_agent.providers import ProviderError
 
-if not os.environ.get('GIGACHAT_AUTH_KEY'):
+if not (os.getenv('GIGACHAT_AUTH_KEY') or os.getenv('GIGACHAT_CREDENTIALS')):
     os.environ['GIGACHAT_AUTH_KEY'] = getpass.getpass('Authorization Key GigaChat (ввод скрыт): ').strip()
 sys.argv = [sys.argv[0], '--config', str(root / 'config/gigachat.json')] + (sys.argv[1:] or ['demo', '--cache-only'])
 try:

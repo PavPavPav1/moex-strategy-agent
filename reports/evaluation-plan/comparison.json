@@ -1,0 +1,61 @@
+{
+  "before": {
+    "cases": 40,
+    "passed": 40,
+    "first_pass": 39,
+    "live": 38,
+    "seconds": 22.71,
+    "judge": 1.975,
+    "tokens": 424671,
+    "steps": 174,
+    "auto": 101,
+    "forced": 0,
+    "server": 35,
+    "affected": 26
+  },
+  "after": {
+    "cases": 40,
+    "passed": 40,
+    "first_pass": 40,
+    "live": 38,
+    "seconds": 19.48,
+    "judge": 1.975,
+    "tokens": 93709,
+    "steps": 232,
+    "auto": 0,
+    "forced": 136,
+    "server": 0,
+    "affected": 0
+  },
+  "plans": {
+    "plans": 58,
+    "first_valid": 58,
+    "valid": 58,
+    "replans": 0,
+    "plan_fallbacks": 0,
+    "expected_routes": 38,
+    "correct_routes": 38,
+    "corrections": 0,
+    "corrected": 0,
+    "correction_rate": null,
+    "injected_faults": 0,
+    "forced_tools": 136,
+    "auto_tools": 0,
+    "server_tools": 0,
+    "scripted_tools": 0
+  },
+  "additional": {
+    "cases": 8,
+    "passed": 8,
+    "first_pass": 8,
+    "live": 8,
+    "seconds": 17.32,
+    "judge": 1.5,
+    "tokens": 16112,
+    "steps": 57,
+    "auto": 0,
+    "forced": 30,
+    "server": 1,
+    "affected": 1
+  }
+}

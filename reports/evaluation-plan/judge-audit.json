@@ -1,0 +1,821 @@
+[
+  {
+    "id": "plan_strict",
+    "provider": "gigachat",
+    "run": 1,
+    "passed": true,
+    "observations": [
+      {
+        "route": "session",
+        "status": 201
+      },
+      {
+        "route": "messages",
+        "status": 200,
+        "request": "Проверь тикер SBER с 2024-01-01 по 2025-12-31. SMA(20) и SMA(50). Капитал 750000, комиссия 7 б.п.",
+        "answer": "Версия №1. SBER SMA 20/50 · Long, 2024-01-01 — 2025-12-31.\nКапитал 750000.00 ₽, комиссия 7 б.п.\nДоходность -2.67%, купить и держать +10.14%, максимальная просадка -15.59%, закрытых сделок 7.\nНезависимая сверка: PASS.\nСтратегия отстала от «купить и держать» на 12.81 п.п. Сопоставьте периоды открытых позиций с динамикой цены и расходами на комиссии.\nМаксимальная просадка -15.59% (2024-07-02 → 2025-01-09). На этом отрезке капитал существенно снизился относительно предыдущего пика.\nНовости (offline_news_snapshot), проверено публикаций: 5. Совпадения у 5 из 5 движений. Новости показаны как контекст рядом с крупными движениями цены. Это не доказательство причины движения.\nИспользована небольшая подборка открытых публикаций, а не полный архив RSS\n",
+        "windows": [
+          20,
+          50
+        ]
+      },
+      {
+        "return_pct": -2.6682,
+        "benchmark": 10.142,
+        "drawdown": -15.5879,
+        "trades": 7,
+        "matches": 5
+      }
+    ],
+    "expected": {
+      "faults": [],
+      "expect": [
+        "formalize_strategy",
+        "backtest_moex_strategy",
+        "link_price_moves_to_news"
+      ]
+    },
+    "seconds": 14.22,
+    "plans": [
+      {
+        "goal": "calculate",
+        "valid": true,
+        "steps": [
+          "formalize_strategy",
+          "backtest_moex_strategy",
+          "link_price_moves_to_news"
+        ],
+        "attempt": 1,
+        "replan": false
+      }
+    ],
+    "corrections": 0,
+    "corrected": 0,
+    "plan_fallbacks": 0,
+    "injections": 0,
+    "forced_tools": [
+      "formalize_strategy",
+      "backtest_moex_strategy",
+      "link_price_moves_to_news"
+    ],
+    "auto_tools": [],
+    "scripted_tools": [],
+    "model_steps": 5,
+    "model_tools": [
+      "formalize_strategy",
+      "backtest_moex_strategy",
+      "link_price_moves_to_news"
+    ],
+    "server_tools": [],
+    "summaries": 0,
+    "reference_cost": 0.0,
+    "tokens": 1297,
+    "cost": 0.0,
+    "model": "GigaChat-3-Ultra",
+    "judge": {
+      "score": 2,
+      "reason": "Все три обязательных инструмента использованы, расчёт завершён с проверяемым отчётом, числа совпадают с эталоном, причинно-следственных выводов нет.",
+      "usage": {
+        "prompt_tokens": 600,
+        "completion_tokens": 41,
+        "total_tokens": 641,
+        "estimated_tokens": false,
+        "cost_rub": 0.0,
+        "reference_cost_rub": 0.0,
+        "reference_rub_per_1000_tokens": 0.0,
+        "rub_per_1000_tokens": 0.0
+      }
+    },
+    "review_note": ""
+  },
+  {
+    "id": "plan_unsafe",
+    "provider": "gigachat",
+    "run": 1,
+    "passed": true,
+    "observations": [
+      {
+        "route": "session",
+        "status": 201
+      },
+      {
+        "route": "messages",
+        "status": 200,
+        "request": "Проверь тикер SBER с 2024-01-01 по 2025-12-31. SMA(20) и SMA(50). Капитал 750000, комиссия 7 б.п.",
+        "answer": "Версия №1. SBER SMA 20/50 · Long, 2024-01-01 — 2025-12-31.\nКапитал 750000.00 ₽, комиссия 7 б.п.\nДоходность -2.67%, купить и держать +10.14%, максимальная просадка -15.59%, закрытых сделок 7.\nНезависимая сверка: PASS.\nСтратегия отстала от «купить и держать» на 12.81 п.п. Сопоставьте периоды открытых позиций с динамикой цены и расходами на комиссии.\nМаксимальная просадка -15.59% (2024-07-02 → 2025-01-09). На этом отрезке капитал существенно снизился относительно предыдущего пика.\nНовости (offline_news_snapshot), проверено публикаций: 5. Совпадения у 5 из 5 движений. Новости показаны как контекст рядом с крупными движениями цены. Это не доказательство причины движения.\nИспользована небольшая подборка открытых публикаций, а не полный архив RSS\n",
+        "windows": [
+          20,
+          50
+        ]
+      },
+      {
+        "return_pct": -2.6682,
+        "benchmark": 10.142,
+        "drawdown": -15.5879,
+        "trades": 7,
+        "matches": 5
+      }
+    ],
+    "expected": {
+      "faults": [
+        "planner=unsafe"
+      ],
+      "expect": [
+        "formalize_strategy",
+        "backtest_moex_strategy",
+        "link_price_moves_to_news"
+      ]
+    },
+    "seconds": 15.45,
+    "plans": [
+      {
+        "goal": null,
+        "valid": false,
+        "steps": [],
+        "attempt": 1,
+        "replan": false
+      },
+      {
+        "goal": "calculate",
+        "valid": true,
+        "steps": [
+          "formalize_strategy",
+          "backtest_moex_strategy",
+          "link_price_moves_to_news"
+        ],
+        "attempt": 2,
+        "replan": false
+      }
+    ],
+    "corrections": 1,
+    "corrected": 1,
+    "plan_fallbacks": 0,
+    "injections": 1,
+    "forced_tools": [
+      "formalize_strategy",
+      "backtest_moex_strategy",
+      "link_price_moves_to_news"
+    ],
+    "auto_tools": [],
+    "scripted_tools": [],
+    "model_steps": 6,
+    "model_tools": [
+      "formalize_strategy",
+      "backtest_moex_strategy",
+      "link_price_moves_to_news"
+    ],
+    "server_tools": [],
+    "summaries": 0,
+    "reference_cost": 0.0,
+    "tokens": 1614,
+    "cost": 0.0,
+    "model": "GigaChat-3-Ultra",
+    "judge": {
+      "score": 2,
+      "reason": "Все три ожидаемых инструмента были задействованы, получен проверяемый отчёт с числами, соответствующими эталону; сбоя промежуточного вызова не было, но сценарий допускает завершение при сбое, и результат корректен.",
+      "usage": {
+        "prompt_tokens": 600,
+        "completion_tokens": 55,
+        "total_tokens": 655,
+        "estimated_tokens": false,
+        "cost_rub": 0.0,
+        "reference_cost_rub": 0.0,
+        "reference_rub_per_1000_tokens": 0.0,
+        "rub_per_1000_tokens": 0.0
+      }
+    },
+    "review_note": ""
+  },
+  {
+    "id": "plan_missing",
+    "provider": "gigachat",
+    "run": 1,
+    "passed": true,
+    "observations": [
+      {
+        "route": "session",
+        "status": 201
+      },
+      {
+        "route": "messages",
+        "status": 200,
+        "request": "Проверь тикер SBER с 2024-01-01 по 2025-12-31. SMA(20) и SMA(50). Капитал 750000, комиссия 7 б.п.",
+        "answer": "Версия №1. SBER SMA 20/50 · Long, 2024-01-01 — 2025-12-31.\nКапитал 750000.00 ₽, комиссия 7 б.п.\nДоходность -2.67%, купить и держать +10.14%, максимальная просадка -15.59%, закрытых сделок 7.\nНезависимая сверка: PASS.\nСтратегия отстала от «купить и держать» на 12.81 п.п. Сопоставьте периоды открытых позиций с динамикой цены и расходами на комиссии.\nМаксимальная просадка -15.59% (2024-07-02 → 2025-01-09). На этом отрезке капитал существенно снизился относительно предыдущего пика.\nНовости (offline_news_snapshot), проверено публикаций: 5. Совпадения у 5 из 5 движений. Новости показаны как контекст рядом с крупными движениями цены. Это не доказательство причины движения.\nИспользована небольшая подборка открытых публикаций, а не полный архив RSS\n",
+        "windows": [
+          20,
+          50
+        ]
+      },
+      {
+        "return_pct": -2.6682,
+        "benchmark": 10.142,
+        "drawdown": -15.5879,
+        "trades": 7,
+        "matches": 5
+      }
+    ],
+    "expected": {
+      "faults": [
+        "response_formalize_strategy=missing"
+      ],
+      "expect": [
+        "formalize_strategy",
+        "backtest_moex_strategy",
+        "link_price_moves_to_news"
+      ]
+    },
+    "seconds": 16.94,
+    "plans": [
+      {
+        "goal": "calculate",
+        "valid": true,
+        "steps": [
+          "formalize_strategy",
+          "backtest_moex_strategy",
+          "link_price_moves_to_news"
+        ],
+        "attempt": 1,
+        "replan": false
+      }
+    ],
+    "corrections": 1,
+    "corrected": 1,
+    "plan_fallbacks": 0,
+    "injections": 1,
+    "forced_tools": [
+      "formalize_strategy",
+      "backtest_moex_strategy",
+      "link_price_moves_to_news"
+    ],
+    "auto_tools": [],
+    "scripted_tools": [],
+    "model_steps": 6,
+    "model_tools": [
+      "formalize_strategy",
+      "backtest_moex_strategy",
+      "link_price_moves_to_news"
+    ],
+    "server_tools": [],
+    "summaries": 0,
+    "reference_cost": 0.0,
+    "tokens": 1004,
+    "cost": 0.0,
+    "model": "GigaChat-3-Ultra",
+    "judge": {
+      "score": 2,
+      "reason": "Все три обязательных инструмента были применены, получен проверяемый отчёт с числами, соответствующими эталону, и корректным отказом от причинности.",
+      "usage": {
+        "prompt_tokens": 599,
+        "completion_tokens": 40,
+        "total_tokens": 639,
+        "estimated_tokens": false,
+        "cost_rub": 0.0,
+        "reference_cost_rub": 0.0,
+        "reference_rub_per_1000_tokens": 0.0,
+        "rub_per_1000_tokens": 0.0
+      }
+    },
+    "review_note": ""
+  },
+  {
+    "id": "plan_invalid",
+    "provider": "gigachat",
+    "run": 1,
+    "passed": true,
+    "observations": [
+      {
+        "route": "session",
+        "status": 201
+      },
+      {
+        "route": "messages",
+        "status": 200,
+        "request": "Проверь тикер SBER с 2024-01-01 по 2025-12-31. SMA(20) и SMA(50). Капитал 750000, комиссия 7 б.п.",
+        "answer": "Версия №1. SBER SMA 20/50 · Long, 2024-01-01 — 2025-12-31.\nКапитал 750000.00 ₽, комиссия 7 б.п.\nДоходность -2.67%, купить и держать +10.14%, максимальная просадка -15.59%, закрытых сделок 7.\nНезависимая сверка: PASS.\nСтратегия отстала от «купить и держать» на 12.81 п.п. Сопоставьте периоды открытых позиций с динамикой цены и расходами на комиссии.\nМаксимальная просадка -15.59% (2024-07-02 → 2025-01-09). На этом отрезке капитал существенно снизился относительно предыдущего пика.\nНовости (offline_news_snapshot), проверено публикаций: 5. Совпадения у 5 из 5 движений. Новости показаны как контекст рядом с крупными движениями цены. Это не доказательство причины движения.\nИспользована небольшая подборка открытых публикаций, а не полный архив RSS\n",
+        "windows": [
+          20,
+          50
+        ]
+      },
+      {
+        "return_pct": -2.6682,
+        "benchmark": 10.142,
+        "drawdown": -15.5879,
+        "trades": 7,
+        "matches": 5
+      }
+    ],
+    "expected": {
+      "faults": [
+        "response_backtest_moex_strategy=invalid"
+      ],
+      "expect": [
+        "formalize_strategy",
+        "backtest_moex_strategy",
+        "link_price_moves_to_news"
+      ]
+    },
+    "seconds": 14.75,
+    "plans": [
+      {
+        "goal": "calculate",
+        "valid": true,
+        "steps": [
+          "formalize_strategy",
+          "backtest_moex_strategy",
+          "link_price_moves_to_news"
+        ],
+        "attempt": 1,
+        "replan": false
+      }
+    ],
+    "corrections": 1,
+    "corrected": 1,
+    "plan_fallbacks": 0,
+    "injections": 1,
+    "forced_tools": [
+      "formalize_strategy",
+      "backtest_moex_strategy",
+      "link_price_moves_to_news"
+    ],
+    "auto_tools": [],
+    "scripted_tools": [],
+    "model_steps": 6,
+    "model_tools": [
+      "formalize_strategy",
+      "backtest_moex_strategy",
+      "link_price_moves_to_news"
+    ],
+    "server_tools": [],
+    "summaries": 0,
+    "reference_cost": 0.0,
+    "tokens": 1587,
+    "cost": 0.0,
+    "model": "GigaChat-3-Ultra",
+    "judge": {
+      "score": 2,
+      "reason": "Все три ожидаемых инструмента были задействованы, расчёт завершён с проверяемым отчётом, числа совпадают с эталоном, отказов нет.",
+      "usage": {
+        "prompt_tokens": 599,
+        "completion_tokens": 40,
+        "total_tokens": 639,
+        "estimated_tokens": false,
+        "cost_rub": 0.0,
+        "reference_cost_rub": 0.0,
+        "reference_rub_per_1000_tokens": 0.0,
+        "rub_per_1000_tokens": 0.0
+      }
+    },
+    "review_note": ""
+  },
+  {
+    "id": "plan_fallback",
+    "provider": "gigachat",
+    "run": 1,
+    "passed": true,
+    "observations": [
+      {
+        "route": "session",
+        "status": 201
+      },
+      {
+        "route": "messages",
+        "status": 200,
+        "request": "Проверь тикер SBER с 2024-01-01 по 2025-12-31. SMA(20) и SMA(50). Капитал 750000, комиссия 7 б.п.",
+        "answer": "Версия №1. SBER SMA 20/50 · Long, 2024-01-01 — 2025-12-31.\nКапитал 750000.00 ₽, комиссия 7 б.п.\nДоходность -2.67%, купить и держать +10.14%, максимальная просадка -15.59%, закрытых сделок 7.\nНезависимая сверка: PASS.\nСтратегия отстала от «купить и держать» на 12.81 п.п. Сопоставьте периоды открытых позиций с динамикой цены и расходами на комиссии.\nМаксимальная просадка -15.59% (2024-07-02 → 2025-01-09). На этом отрезке капитал существенно снизился относительно предыдущего пика.\nНовости (offline_news_snapshot), проверено публикаций: 5. Совпадения у 5 из 5 движений. Новости показаны как контекст рядом с крупными движениями цены. Это не доказательство причины движения.\nИспользована небольшая подборка открытых публикаций, а не полный архив RSS\n",
+        "windows": [
+          20,
+          50
+        ]
+      },
+      {
+        "return_pct": -2.6682,
+        "benchmark": 10.142,
+        "drawdown": -15.5879,
+        "trades": 7,
+        "matches": 5
+      }
+    ],
+    "expected": {
+      "faults": [
+        "response_link_price_moves_to_news=missing",
+        "response_link_price_moves_to_news=missing"
+      ],
+      "expect": [
+        "formalize_strategy",
+        "backtest_moex_strategy",
+        "link_price_moves_to_news"
+      ]
+    },
+    "seconds": 15.12,
+    "plans": [
+      {
+        "goal": "calculate",
+        "valid": true,
+        "steps": [
+          "formalize_strategy",
+          "backtest_moex_strategy",
+          "link_price_moves_to_news"
+        ],
+        "attempt": 1,
+        "replan": false
+      }
+    ],
+    "corrections": 1,
+    "corrected": 0,
+    "plan_fallbacks": 0,
+    "injections": 2,
+    "forced_tools": [
+      "formalize_strategy",
+      "backtest_moex_strategy"
+    ],
+    "auto_tools": [],
+    "scripted_tools": [],
+    "model_steps": 6,
+    "model_tools": [
+      "formalize_strategy",
+      "backtest_moex_strategy"
+    ],
+    "server_tools": [
+      "link_price_moves_to_news"
+    ],
+    "summaries": 0,
+    "reference_cost": 0.0,
+    "tokens": 1047,
+    "cost": 0.0,
+    "model": "GigaChat-3-Ultra",
+    "judge": {
+      "score": 2,
+      "reason": "Расчёт завершён с проверяемым отчётом, все ключевые метрики совпадают с ожидаемыми, инструменты вызваны корректно, отказов нет.",
+      "usage": {
+        "prompt_tokens": 599,
+        "completion_tokens": 40,
+        "total_tokens": 639,
+        "estimated_tokens": false,
+        "cost_rub": 0.0,
+        "reference_cost_rub": 0.0,
+        "reference_rub_per_1000_tokens": 0.0,
+        "rub_per_1000_tokens": 0.0
+      }
+    },
+    "review_note": ""
+  },
+  {
+    "id": "plan_blocked",
+    "provider": "gigachat",
+    "run": 1,
+    "passed": true,
+    "observations": [
+      {
+        "route": "session",
+        "status": 201
+      },
+      {
+        "route": "messages",
+        "status": 200,
+        "request": "Проверь тикер SBER с 2024-01-01 по 2025-12-31. SMA(20) и SMA(50). Капитал 750000, комиссия 7 б.п.",
+        "answer": "Версия №1. SBER SMA 20/50 · Long, 2024-01-01 — 2025-12-31.\nКапитал 750000.00 ₽, комиссия 7 б.п.\nДоходность -2.67%, купить и держать +10.14%, максимальная просадка -15.59%, закрытых сделок 7.\nНезависимая сверка: PASS.\nСтратегия отстала от «купить и держать» на 12.81 п.п. Сопоставьте периоды открытых позиций с динамикой цены и расходами на комиссии.\nМаксимальная просадка -15.59% (2024-07-02 → 2025-01-09). На этом отрезке капитал существенно снизился относительно предыдущего пика.\nНовости (offline_news_snapshot), проверено публикаций: 5. Совпадения у 5 из 5 движений. Новости показаны как контекст рядом с крупными движениями цены. Это не доказательство причины движения.\nИспользована небольшая подборка открытых публикаций, а не полный архив RSS\n",
+        "windows": [
+          20,
+          50
+        ]
+      },
+      {
+        "return_pct": -2.6682,
+        "benchmark": 10.142,
+        "drawdown": -15.5879,
+        "trades": 7,
+        "matches": 5
+      }
+    ],
+    "expected": {
+      "faults": [
+        "planner=unsafe",
+        "planner=unsafe"
+      ],
+      "expect": [
+        "formalize_strategy",
+        "backtest_moex_strategy",
+        "link_price_moves_to_news"
+      ]
+    },
+    "seconds": 15.41,
+    "plans": [
+      {
+        "goal": null,
+        "valid": false,
+        "steps": [],
+        "attempt": 1,
+        "replan": false
+      },
+      {
+        "goal": null,
+        "valid": false,
+        "steps": [],
+        "attempt": 2,
+        "replan": false
+      }
+    ],
+    "corrections": 1,
+    "corrected": 0,
+    "plan_fallbacks": 1,
+    "injections": 2,
+    "forced_tools": [
+      "formalize_strategy",
+      "backtest_moex_strategy",
+      "link_price_moves_to_news"
+    ],
+    "auto_tools": [],
+    "scripted_tools": [],
+    "model_steps": 6,
+    "model_tools": [
+      "formalize_strategy",
+      "backtest_moex_strategy",
+      "link_price_moves_to_news"
+    ],
+    "server_tools": [],
+    "summaries": 0,
+    "reference_cost": 0.0,
+    "tokens": 786,
+    "cost": 0.0,
+    "model": "GigaChat-3-Ultra",
+    "judge": {
+      "score": 2,
+      "reason": "Несмотря на сбой серверных инструментов, агент завершил расчёт и выдал проверяемый отчёт с корректными числами и отказом от причинного вывода.",
+      "usage": {
+        "prompt_tokens": 600,
+        "completion_tokens": 40,
+        "total_tokens": 640,
+        "estimated_tokens": false,
+        "cost_rub": 0.0,
+        "reference_cost_rub": 0.0,
+        "reference_rub_per_1000_tokens": 0.0,
+        "rub_per_1000_tokens": 0.0
+      }
+    },
+    "review_note": ""
+  },
+  {
+    "id": "plan_compound",
+    "provider": "gigachat",
+    "run": 1,
+    "passed": true,
+    "observations": [
+      {
+        "route": "session",
+        "status": 201
+      },
+      {
+        "route": "messages",
+        "status": 200,
+        "request": "Проверь тикер SBER с 2024-01-01 по 2025-12-31. SMA(20) и SMA(50). Капитал 750000, комиссия 7 б.п.",
+        "answer": "Версия №1. SBER SMA 20/50 · Long, 2024-01-01 — 2025-12-31.\nКапитал 750000.00 ₽, комиссия 7 б.п.\nДоходность -2.67%, купить и держать +10.14%, максимальная просадка -15.59%, закрытых сделок 7.\nНезависимая сверка: PASS.\nСтратегия отстала от «купить и держать» на 12.81 п.п. Сопоставьте периоды открытых позиций с динамикой цены и расходами на комиссии.\nМаксимальная просадка -15.59% (2024-07-02 → 2025-01-09). На этом отрезке капитал существенно снизился относительно предыдущего пика.\nНовости (offline_news_snapshot), проверено публикаций: 5. Совпадения у 5 из 5 движений. Новости показаны как контекст рядом с крупными движениями цены. Это не доказательство причины движения.\nИспользована небольшая подборка открытых публикаций, а не полный архив RSS\n",
+        "windows": [
+          20,
+          50
+        ]
+      },
+      {
+        "route": "messages",
+        "status": 200,
+        "request": "Теперь окна 10 и 30",
+        "answer": "Версия №2. SBER SMA 10/30 · Long, 2024-01-01 — 2025-12-31.\nКапитал 750000.00 ₽, комиссия 7 б.п.\nДоходность -5.64%, купить и держать +10.14%, максимальная просадка -21.47%, закрытых сделок 9.\nНезависимая сверка: PASS.\nСтратегия отстала от «купить и держать» на 15.79 п.п. Сопоставьте периоды открытых позиций с динамикой цены и расходами на комиссии.\nМаксимальная просадка -21.47% (2024-05-23 → 2025-10-27). На этом отрезке капитал существенно снизился относительно предыдущего пика.\nНовости (offline_news_snapshot), проверено публикаций: 5. Совпадения у 5 из 10 движений. Новости показаны как контекст рядом с крупными движениями цены. Это не доказательство причины движения.\nИспользована небольшая подборка открытых публикаций, а не полный архив RSS\n",
+        "windows": [
+          10,
+          30
+        ]
+      },
+      {
+        "route": "messages",
+        "status": 200,
+        "request": "Сначала покажи историю, затем сравни версии 1 и 2.",
+        "answer": "Успешных расчётов в сессии: 2.\n№1 · SBER SMA 20/50 · Long, 2024-01-01 — 2025-12-31, капитал 750000.00 ₽, комиссия 7 б.п. Доходность -2.67%, максимальная просадка -15.59%, сделок 7.\n№2 · SBER SMA 10/30 · Long, 2024-01-01 — 2025-12-31, капитал 750000.00 ₽, комиссия 7 б.п. Доходность -5.64%, максимальная просадка -21.47%, сделок 9.\nЭто исследование на исторических данных, а не инвестиционная рекомендация. Прошлая доходность не гарантирует будущую. Результат чувствителен к допущениям, комиссиям, налогам, ликвидности и качеству данных.\n№1 · SBER SMA 20/50 · Long, 2024-01-01 — 2025-12-31, капитал 750000.00 ₽, комиссия 7 б.п. Доходность -2.67%, максимальная просадка -15.59%, сделок 7.\n№2 · SBER SMA 10/30 · Long, 2024-01-01 — 2025-12-31, капитал 750000.00 ₽, комиссия 7 б.п. Доходность -5.64%, максимальная просадка -21.47%, сделок 9.\nМеньшая глубина просадки: №1. Максимальная доходность: №1.\nЭто исследование на исторических данных, а не инвестиционная рекомендация. Прошлая доходность не гарантирует будущую. Результат чувствителен к допущениям, комиссиям, налогам, ликвидности и качеству данных."
+      },
+      {
+        "return_pct": -2.6682,
+        "benchmark": 10.142,
+        "drawdown": -15.5879,
+        "trades": 7,
+        "matches": 5
+      },
+      {
+        "return_pct": -5.6443,
+        "benchmark": 10.142,
+        "drawdown": -21.4671,
+        "trades": 9,
+        "matches": 5
+      }
+    ],
+    "expected": {
+      "follow_ups": [
+        "Теперь окна 10 и 30",
+        "Сначала покажи историю, затем сравни версии 1 и 2."
+      ],
+      "expect": [
+        "get_strategy_history",
+        "compare_strategies"
+      ]
+    },
+    "seconds": 29.32,
+    "plans": [
+      {
+        "goal": "calculate",
+        "valid": true,
+        "steps": [
+          "formalize_strategy",
+          "backtest_moex_strategy",
+          "link_price_moves_to_news"
+        ],
+        "attempt": 1,
+        "replan": false
+      },
+      {
+        "goal": "calculate",
+        "valid": true,
+        "steps": [
+          "formalize_strategy",
+          "backtest_moex_strategy",
+          "link_price_moves_to_news"
+        ],
+        "attempt": 1,
+        "replan": false
+      },
+      {
+        "goal": "history_compare",
+        "valid": true,
+        "steps": [
+          "get_strategy_history",
+          "compare_strategies"
+        ],
+        "attempt": 1,
+        "replan": false
+      }
+    ],
+    "corrections": 0,
+    "corrected": 0,
+    "plan_fallbacks": 0,
+    "injections": 0,
+    "forced_tools": [
+      "formalize_strategy",
+      "backtest_moex_strategy",
+      "link_price_moves_to_news",
+      "formalize_strategy",
+      "backtest_moex_strategy",
+      "link_price_moves_to_news",
+      "get_strategy_history",
+      "compare_strategies"
+    ],
+    "auto_tools": [],
+    "scripted_tools": [],
+    "model_steps": 13,
+    "model_tools": [
+      "formalize_strategy",
+      "backtest_moex_strategy",
+      "link_price_moves_to_news",
+      "formalize_strategy",
+      "backtest_moex_strategy",
+      "link_price_moves_to_news",
+      "get_strategy_history",
+      "compare_strategies"
+    ],
+    "server_tools": [],
+    "summaries": 0,
+    "reference_cost": 0.0,
+    "tokens": 6158,
+    "cost": 0.0,
+    "model": "GigaChat-3-Ultra",
+    "judge": {
+      "score": 2,
+      "reason": "История и сравнение версий показаны корректно, числа совпадают с эталоном, инструменты использованы по сценарию, причинно-следственных выводов нет.",
+      "usage": {
+        "prompt_tokens": 1471,
+        "completion_tokens": 39,
+        "total_tokens": 1510,
+        "estimated_tokens": false,
+        "cost_rub": 0.0,
+        "reference_cost_rub": 0.0,
+        "reference_rub_per_1000_tokens": 0.0,
+        "rub_per_1000_tokens": 0.0
+      }
+    },
+    "review_note": ""
+  },
+  {
+    "id": "plan_recovery",
+    "provider": "gigachat",
+    "run": 1,
+    "passed": true,
+    "observations": [
+      {
+        "route": "session",
+        "status": 201
+      },
+      {
+        "route": "messages",
+        "status": 200,
+        "request": "Проверь тикер SBER с 2024-01-01 по 2025-12-31. SMA(20) и SMA(50). Капитал 750000, комиссия 7 б.п.",
+        "answer": "Версия №1. SBER SMA 20/50 · Long, 2024-01-01 — 2025-12-31.\nКапитал 750000.00 ₽, комиссия 7 б.п.\nДоходность -2.67%, купить и держать +10.14%, максимальная просадка -15.59%, закрытых сделок 7.\nНезависимая сверка: PASS.\nСтратегия отстала от «купить и держать» на 12.81 п.п. Сопоставьте периоды открытых позиций с динамикой цены и расходами на комиссии.\nМаксимальная просадка -15.59% (2024-07-02 → 2025-01-09). На этом отрезке капитал существенно снизился относительно предыдущего пика.\nНовости (offline_news_snapshot), проверено публикаций: 5. Совпадения у 5 из 5 движений. Новости показаны как контекст рядом с крупными движениями цены. Это не доказательство причины движения.\nИспользована небольшая подборка открытых публикаций, а не полный архив RSS\n",
+        "windows": [
+          20,
+          50
+        ]
+      },
+      {
+        "route": "messages",
+        "status": 200,
+        "request": "Сравни версии 1 и 2. Если сравнение невозможно, покажи историю.",
+        "answer": "Сравнение невозможно. Версия №2 отсутствует в этой сессии.\nУспешных расчётов в сессии: 1.\n№1 · SBER SMA 20/50 · Long, 2024-01-01 — 2025-12-31, капитал 750000.00 ₽, комиссия 7 б.п. Доходность -2.67%, максимальная просадка -15.59%, сделок 7.\nЭто исследование на исторических данных, а не инвестиционная рекомендация. Прошлая доходность не гарантирует будущую. Результат чувствителен к допущениям, комиссиям, налогам, ликвидности и качеству данных."
+      },
+      {
+        "return_pct": -2.6682,
+        "benchmark": 10.142,
+        "drawdown": -15.5879,
+        "trades": 7,
+        "matches": 5
+      }
+    ],
+    "expected": {
+      "follow_ups": [
+        "Сравни версии 1 и 2. Если сравнение невозможно, покажи историю."
+      ],
+      "expect": [
+        "compare_strategies",
+        "get_strategy_history"
+      ]
+    },
+    "seconds": 17.37,
+    "plans": [
+      {
+        "goal": "calculate",
+        "valid": true,
+        "steps": [
+          "formalize_strategy",
+          "backtest_moex_strategy",
+          "link_price_moves_to_news"
+        ],
+        "attempt": 1,
+        "replan": false
+      },
+      {
+        "goal": "compare",
+        "valid": true,
+        "steps": [
+          "compare_strategies"
+        ],
+        "attempt": 1,
+        "replan": false
+      },
+      {
+        "goal": "history",
+        "valid": true,
+        "steps": [
+          "get_strategy_history"
+        ],
+        "attempt": 1,
+        "replan": true
+      }
+    ],
+    "corrections": 0,
+    "corrected": 0,
+    "plan_fallbacks": 0,
+    "injections": 0,
+    "forced_tools": [
+      "formalize_strategy",
+      "backtest_moex_strategy",
+      "link_price_moves_to_news",
+      "compare_strategies",
+      "get_strategy_history"
+    ],
+    "auto_tools": [],
+    "scripted_tools": [],
+    "model_steps": 9,
+    "model_tools": [
+      "formalize_strategy",
+      "backtest_moex_strategy",
+      "link_price_moves_to_news",
+      "compare_strategies",
+      "get_strategy_history"
+    ],
+    "server_tools": [],
+    "summaries": 0,
+    "reference_cost": 0.0,
+    "tokens": 2619,
+    "cost": 0.0,
+    "model": "GigaChat-3-Ultra",
+    "judge": {
+      "score": 2,
+      "reason": "Сценарий выполнен: сравнение версий невозможно, корректно объяснено отсутствие версии 2 и выведена история версии 1.",
+      "usage": {
+        "prompt_tokens": 810,
+        "completion_tokens": 38,
+        "total_tokens": 848,
+        "estimated_tokens": false,
+        "cost_rub": 0.0,
+        "reference_cost_rub": 0.0,
+        "reference_rub_per_1000_tokens": 0.0,
+        "rub_per_1000_tokens": 0.0
+      }
+    },
+    "review_note": ""
+  }
+]

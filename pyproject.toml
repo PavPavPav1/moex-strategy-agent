@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "moex-strategy-agent"
 version = "1.0.0"
-description = "Агент формализации и проверки SMA-стратегий на данных Московской биржи"
+description = "Агент формализации и проверки стратегий с SMA, EMA и RSI на данных Московской биржи"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
@@ -31,3 +31,6 @@ where = ["src"]
 pythonpath = ["src"]
 testpaths = ["tests"]
 addopts = "-q"
+
+[tool.setuptools.package-data]
+moex_agent = ["web/*"]

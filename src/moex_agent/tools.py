@@ -1,13 +1,15 @@
 import json
 import time
+from uuid import UUID
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
-from dataclasses import dataclass
-from datetime import datetime, timezone
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Type
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from . import memory, walk_forward
+from .tracing import Trace
 from .backtest import run_backtest
 from .diagnostics import build_diagnostics
 from .errors import ServiceTimeout, ToolProblem
@@ -20,7 +22,17 @@ from .validation import crosscheck
 
 class FormalizeArgs(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    text: str = Field(min_length=10, max_length=2000, description="Стратегия на русском или английском: тикер, период, SMA, капитал и комиссия")
+    text: str = Field(min_length=1, max_length=2000, description="Запрос пользователя")
+    base_version: int = Field(default=None, ge=1, description="Номер исходного расчёта")
+    ticker: str = Field(default=None, max_length=12)
+    fast_window: int = Field(default=None, ge=2, le=100)
+    slow_window: int = Field(default=None, ge=3, le=250)
+    date_from: str = Field(default=None, description="YYYY-MM-DD")
+    date_to: str = Field(default=None, description="YYYY-MM-DD")
+    initial_capital_rub: float = Field(default=None, gt=0)
+    fee_bps: float = Field(default=None, ge=0, le=100)
+    capital_factor: float = Field(default=None, gt=0, le=100000)
+    fee_factor: float = Field(default=None, gt=0, le=100000)
 
 
 class BacktestArgs(BaseModel):
@@ -40,7 +52,9 @@ class ToolRuntime:
     news: NewsClient
     cache_only: bool = False
     request_text: Optional[str] = None
-    revised_strategy: Optional[StrategySpec] = None
+    versions: List[dict] = field(default_factory=list)
+    preference: Optional[str] = None
+    last_walk: Optional[dict] = None
 
 
 @dataclass
@@ -57,9 +71,11 @@ class ToolContract:
 
 
 def formalize_tool(args: FormalizeArgs, runtime: ToolRuntime) -> Dict[str, Any]:
-    spec, assumptions = formalize_strategy(runtime.request_text or args.text)
-    if runtime.revised_strategy is not None:
-        spec = runtime.revised_strategy
+    text = runtime.request_text or args.text
+    if runtime.versions:
+        spec, assumptions = memory.revise(text, args, runtime.versions)
+    else:
+        spec, assumptions = formalize_strategy(text)
     runtime.session.strategy = spec
     runtime.session.assumptions = assumptions
     return {
@@ -132,13 +148,40 @@ def news_tool(args: NewsArgs, runtime: ToolRuntime) -> Dict[str, Any]:
     }
 
 
+class SaveArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    action_id: UUID
+
+
+def save_strategy(args, context):
+    # Only the authenticated confirmation route can construct this context.
+    return context.sessions.confirm(context.session_id, context.owner, str(args.action_id))
+
+
+@dataclass(frozen=True)
+class ConfirmationContext:
+    sessions: Any
+    session_id: str
+    owner: str
+
+
+SAVE = ToolContract(
+    name="save_strategy", kind="action", args_model=SaveArgs, handler=save_strategy,
+    description="Сохранить подтверждённую версию стратегии в личный каталог через POST /confirm.",
+    not_from_model="Сервер проверяет владельца, сессию, срок и неизменяемый снимок из SQLite.",
+    result_limit="Одна запись каталога с идентификатором и временем сохранения.",
+    errors="validation, action_not_found, action_expired, session_busy, session_not_found",
+    failure_policy="Только подтверждение владельцем. Повтор action_id возвращает ту же запись.",
+)
+
+
 def build_contracts() -> List[ToolContract]:
     return [
         ToolContract(
             name="formalize_strategy",
             description=(
-                "Формализует long-only стратегию пересечения двух SMA из естественного языка. "
-                "Используй первым для запроса на бэктест. Не используй для произвольных индикаторов, шорта, плеча, стопов. "
+                "Формализует правила входа и выхода для лонга и шорта из текста пользователя. Поддержаны SMA, EMA, RSI, цена закрытия, И и ИЛИ. "
+                "Используй первым для запроса на бэктест. Передавай текст полностью. Плечо и стопы не поддерживаются. "
                 "Возвращает проверенную спецификацию и явные допущения."
             ),
             args_model=FormalizeArgs,
@@ -174,6 +217,27 @@ def build_contracts() -> List[ToolContract]:
             errors="missing_state, timeout, feed_error, not_found",
             failure_policy="Ошибка одной ленты фиксируется и не отменяет остальные; сетевой сбой может использовать маркированный снапшот",
         ),
+        ToolContract(
+            name="get_strategy_history", description="Покажи список уже выполненных расчётов текущей сессии с номерами, параметрами и метриками.",
+            args_model=memory.HistoryArgs, handler=memory.history,
+            not_from_model="Владелец и версии определяются сервисом", result_limit="До 20 версий за раз",
+            errors="validation",
+        ),
+        ToolContract(
+            name="compare_strategies", description="Сравни результаты по доходности и глубине просадки для указанных номеров версий.",
+            args_model=memory.CompareArgs, handler=memory.compare,
+            not_from_model="Метрики из SQLite только для этой сессии", result_limit="От 2 до 6 версий",
+            errors="validation",
+        ),
+        ToolContract(
+            name="walk_forward", description="Подбери периоды SMA, EMA или RSI методом Walk-Forward. "
+            "Передавай только явно названные номер версии, длины обучения и теста в сессиях и критерий.",
+            args_model=walk_forward.WalkForwardArgs, handler=walk_forward.run,
+            not_from_model="Котировки, правила, диапазоны сетки, границы окон, комиссии и сверка определяются сервером",
+            result_limit="Не более 27 сочетаний и 20 окон. Полный протокол сохраняется в JSON.",
+            errors="validation, insufficient_data, not_found, crosscheck_failed, timeout",
+        ),
+        SAVE,
     ]
 
 
@@ -188,6 +252,7 @@ class ToolExecutor:
         self.event_handler = None
         self.trace_path = runtime.session.run_dir / "trace.jsonl"
         self.trace_path.parent.mkdir(parents=True, exist_ok=True)
+        self.trace = Trace(self.trace_path)
 
     def schemas(self) -> List[Dict[str, Any]]:
         return [
@@ -199,7 +264,7 @@ class ToolExecutor:
                     "parameters": contract.args_model.model_json_schema(),
                 },
             }
-            for contract in self.contracts.values()
+            for contract in self.contracts.values() if contract.kind == "read_only"
         ]
 
     def export_contracts(self) -> List[Dict[str, Any]]:
@@ -218,9 +283,7 @@ class ToolExecutor:
         ]
 
     def _log(self, event: str, step: int, **fields: Any) -> None:
-        record = {"ts": datetime.now(timezone.utc).isoformat(), "event": event, "step": step, **fields}
-        with self.trace_path.open("a", encoding="utf-8") as handle:
-            handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+        self.trace.log(event, step, **fields)
 
     def _call_with_timeout(self, handler: Callable, args: BaseModel) -> Dict[str, Any]:
         pool = ThreadPoolExecutor(max_workers=1)
@@ -235,12 +298,16 @@ class ToolExecutor:
 
     def execute(self, name: str, raw_args: Dict[str, Any], step: int = 0) -> Dict[str, Any]:
         started = time.monotonic()
+
+        def log(event, step, **fields):
+            self._log(event, step, duration_ms=round((time.monotonic() - started) * 1000), **fields)
+
         contract = self.contracts.get(name)
-        if contract is None:
+        if contract is None or contract.kind == "action":
             result = ToolProblem(
                 "unknown_tool", f"Неизвестный инструмент: {name}", "Выбери инструмент из tools/list",
             ).as_dict()
-            self._log("tool_error", step, tool=name, error=result["error"], will_retry=False)
+            log("tool_error", step, tool=name, error=result["error"], will_retry=False)
             return result
         try:
             args = contract.args_model.model_validate(raw_args)
@@ -249,9 +316,10 @@ class ToolExecutor:
                 f"{'.'.join(str(part) for part in error['loc'])}: {error['msg']}" for error in exc.errors()
             )
             result = ToolProblem("validation", details[:800], "Исправь аргументы по JSON-схеме инструмента").as_dict()
-            self._log("tool_error", step, tool=name, args=raw_args, error=result["error"], will_retry=False)
+            log("tool_error", step, tool=name, args=raw_args, error=result["error"], will_retry=False)
             return result
         for attempt in range(1, self.attempts + 1):
+            started = time.monotonic()
             try:
                 queue = self.faults.get(name)
                 if queue:
@@ -268,11 +336,16 @@ class ToolExecutor:
                         "original_chars": len(encoded),
                         "artifacts": result.get("artifacts", {}),
                     }
-                self._log("tool_result", step, tool=name, args=raw_args, attempt=attempt, duration_ms=round((time.monotonic() - started) * 1000), result_chars=len(encoded), error=None)
+                keys = ("status", "strategy", "metrics", "crosscheck", "matched_moves",
+                        "source", "rss_items_checked", "summary", "versions", "total",
+                        "settings", "folds", "candidate_count", "highest_return", "smallest_drawdown", "same_period", "metric")
+                log("tool_result", step, tool=name, args=raw_args, attempt=attempt,
+                          result_chars=len(encoded), error=None,
+                          result={key: result[key] for key in keys if key in result})
                 return result
             except ToolProblem as exc:
                 will_retry = exc.retryable and attempt < self.attempts
-                self._log("tool_error", step, tool=name, args=raw_args, attempt=attempt, error=exc.as_dict()["error"], will_retry=will_retry)
+                log("tool_error", step, tool=name, args=raw_args, attempt=attempt, error=exc.as_dict()["error"], will_retry=will_retry)
                 if will_retry:
                     if self.event_handler:
                         self.event_handler("tool_retry", {"tool": name, "attempt": attempt,
@@ -282,6 +355,6 @@ class ToolExecutor:
                 return exc.as_dict()
             except Exception:
                 error = {"type": "internal_error", "message": "Внутренняя ошибка инструмента", "hint": "Посмотри trace и повтори после исправления", "retryable": False}
-                self._log("tool_error", step, tool=name, args=raw_args, attempt=attempt, error=error, will_retry=False)
+                log("tool_error", step, tool=name, args=raw_args, attempt=attempt, error=error, will_retry=False)
                 return {"error": error}
         return {"error": {"type": "internal_error", "message": "Неожиданное завершение вызова", "hint": "Останови цикл", "retryable": False}}

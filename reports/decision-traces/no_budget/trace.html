@@ -1,0 +1,52 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Трассировка решений · MOEX Strategy Agent</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#142c40;font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,94%);margin:32px auto}header{background:#102f45;color:white;padding:28px;border-radius:18px}
+small{font-size:12px;letter-spacing:1.5px;font-weight:650}header small{color:#83e5cf}h1{font-size:clamp(24px,4vw,36px);margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:24px}
+.grid div{border-top:1px solid #537084;padding-top:10px;font-size:13px;color:#c7dce9}.grid b{display:block;color:white;font-size:22px}
+article{background:white;border:1px solid #dfe7ed;border-radius:14px;padding:20px;margin-top:14px;overflow-wrap:anywhere}
+h2{font-size:19px;margin:6px 0}article small{color:#096651}.warn small,.warn li{color:#953d13}
+span{display:inline-block;background:#edf3f7;padding:3px 9px;border-radius:6px;margin:2px;font-size:14px}
+p{margin:5px 0 12px;color:#41566a}ul{padding-left:22px;margin:10px 0;color:#195a51}
+details{margin-top:12px;border-top:1px solid #dae5eb;padding-top:10px}summary{cursor:pointer;color:#285d88;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f8;padding:12px;font-size:13px;border-radius:8px}
+footer{padding:22px 4px;color:#526677;font-size:14px} @media print{article{break-inside:avoid}main{width:100%}}
+</style>
+    <main><header><small>MOEX STRATEGY AGENT · НЕДОСТАТОЧНО БЮДЖЕТА</small>
+    <h1>Трассировка решений</h1>GigaChat-3-Ultra
+    <div class="grid"><div>Этапы<b>1</b></div><div>Время<b>0.01 с</b></div>
+    <div>Токены<b>0</b></div><div>По тарифу<b>0 ₽</b></div></div></header>
+    <footer>Причины сформированы по состоянию системы и проверкам. Стоимость рассчитана по ставке
+    0 ₽ за 1 000 токенов.</footer>
+    <article class="warn">
+    <small>ШАГ 01  · ВНИМАНИЕ</small>
+    <h2>Выбрать план</h2><p>Для следующего обращения недостаточно бюджета.</p>
+    <span>6 мс</span><span>Токены · 0</span><span>0 ₽</span>
+    <ul><li>Для следующего обращения недостаточно бюджета.</li></ul><details><summary>Аргументы, результаты и события</summary><pre>[
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:20:09.446204+00:00&quot;,
+    &quot;trace_id&quot;: &quot;e4d0749310e941a5a3c213a06c715624&quot;,
+    &quot;elapsed_ms&quot;: 6,
+    &quot;event&quot;: &quot;budget_exceeded&quot;,
+    &quot;step&quot;: 1,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;purpose&quot;: &quot;plan&quot;,
+    &quot;usage&quot;: {
+      &quot;prompt_tokens&quot;: 0,
+      &quot;completion_tokens&quot;: 0,
+      &quot;total_tokens&quot;: 0,
+      &quot;estimated_tokens&quot;: false,
+      &quot;cost_rub&quot;: 0.0,
+      &quot;reference_cost_rub&quot;: 0.0,
+      &quot;reference_rub_per_1000_tokens&quot;: 0.0,
+      &quot;rub_per_1000_tokens&quot;: 0.0
+    },
+    &quot;decision_reason&quot;: &quot;Для следующего обращения недостаточно бюджета.&quot;
+  }
+]</pre></details></article>
+    <article><details><summary>Итоговый ответ</summary><pre>Недостаточно бюджета для следующего вызова модели.</pre></details></article>
+    <footer>Запуск e4d0749310e941a5a3c213a06c715624 · Журнал может содержать данные диалога.</footer></main></html>

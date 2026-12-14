@@ -96,8 +96,8 @@ class MOEXClient:
                 raise ToolProblem("limit_exceeded", "Слишком много строк в ответе MOEX", "Сократи период")
         unique = {candle.tradedate: candle for candle in candles}
         ordered = [unique[key] for key in sorted(unique)]
-        if len(ordered) < spec.slow_window + 2:
-            raise ToolProblem("insufficient_data", "Недостаточно свечей для расчёта медленной SMA", "Увеличь период или уменьши slow_window")
+        if len(ordered) < spec.warmup + 2:
+            raise ToolProblem("insufficient_data", "Недостаточно свечей для расчёта индикаторов", "Увеличь период или уменьши периоды")
         return ordered
 
     def _save_cache(self, spec: StrategySpec, candles: List[Candle]) -> DataBundle:
@@ -143,7 +143,7 @@ class MOEXClient:
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if not metadata.get("sha256") or metadata["sha256"] != digest:
             raise ToolProblem("bad_cache", "SHA-256 снапшота отсутствует или не совпадает", "Сохрани повреждённый файл отдельно и заново загрузи данные")
-        if len(candles) < spec.slow_window + 2:
+        if len(candles) < spec.warmup + 2:
             raise ToolProblem("insufficient_data", "Недостаточно свечей в снапшоте", "Увеличь период")
         return DataBundle(
             candles=candles,

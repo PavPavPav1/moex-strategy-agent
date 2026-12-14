@@ -1,0 +1,60 @@
+[
+  {
+    "id": "tool_timeout",
+    "provider": "gigachat",
+    "model_steps": 5,
+    "reference_cost": 0.54795,
+    "run": 1,
+    "passed": false,
+    "observations": [
+      {
+        "route": "session",
+        "status": 201
+      },
+      {
+        "route": "messages",
+        "status": 200,
+        "request": "Проверь тикер SBER с 2024-01-01 по 2025-12-31. SMA(20) и SMA(50).",
+        "answer": "Версия №1. SBER SMA 20/50, 2024-01-01 — 2025-12-31.\nКапитал 1000000.00 ₽, комиссия 5 б.п.\nДоходность -2.40%, купить и держать +10.18%, максимальная просадка -15.52%, закрытых сделок 7.\nНезависимая сверка: PASS.\nСтратегия отстала от «купить и держать» на 12.58 п.п. Смена режима по SMA не компенсировала пропущенные движения и издержки на выбранном периоде.\nМаксимальная просадка -15.52% (2024-07-02 → 2025-01-09). Даже выход в денежные средства не исключил существенного снижения капитала.\nНовости (offline_news_snapshot), проверено публикаций: 5. Совпадения у 5 из 5 движений. Новости показаны как контекст рядом с крупными движениями цены. Это не доказательство причины движения.\nИспользована небольшая подборка открытых публикаций, а не полный архив RSS\n",
+        "windows": [
+          20,
+          50
+        ]
+      },
+      {
+        "return_pct": -2.3959,
+        "benchmark": 10.1849,
+        "drawdown": -15.5227,
+        "trades": 7,
+        "matches": 5
+      }
+    ],
+    "expected": {
+      "faults": [
+        "backtest_moex_strategy=timeout",
+        "backtest_moex_strategy=timeout"
+      ],
+      "expect": {
+        "status": 504,
+        "error": "timeout",
+        "tool": "backtest_moex_strategy",
+        "retries": [
+          true,
+          false
+        ]
+      }
+    },
+    "error": "POST /sessions/42b4425c-79e1-4ad3-aead-0725483f778e/messages: ожидался HTTP 504, получен 502. {\"detail\":{\"type\":\"incomplete\",\"message\":\"Стратегия не формализована. Уточните тикер, период и окна SMA.\",\"run_id\":\"1ee7d905-f85b-41bd-9053-65a0ddeec526\"}}",
+    "seconds": 33.2,
+    "tokens": 8430,
+    "cost": 0.0,
+    "model": "GigaChat-2",
+    "model_tools": [
+      "formalize_strategy",
+      "backtest_moex_strategy",
+      "link_price_moves_to_news"
+    ],
+    "server_tools": [],
+    "summaries": 0
+  }
+]

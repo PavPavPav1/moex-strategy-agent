@@ -1,0 +1,539 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Трассировка решений · MOEX Strategy Agent</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#142c40;font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,94%);margin:32px auto}header{background:#102f45;color:white;padding:28px;border-radius:18px}
+small{font-size:12px;letter-spacing:1.5px;font-weight:650}header small{color:#83e5cf}h1{font-size:clamp(24px,4vw,36px);margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:24px}
+.grid div{border-top:1px solid #537084;padding-top:10px;font-size:13px;color:#c7dce9}.grid b{display:block;color:white;font-size:22px}
+article{background:white;border:1px solid #dfe7ed;border-radius:14px;padding:20px;margin-top:14px;overflow-wrap:anywhere}
+h2{font-size:19px;margin:6px 0}article small{color:#096651}.warn small,.warn li{color:#953d13}
+span{display:inline-block;background:#edf3f7;padding:3px 9px;border-radius:6px;margin:2px;font-size:14px}
+p{margin:5px 0 12px;color:#41566a}ul{padding-left:22px;margin:10px 0;color:#195a51}
+details{margin-top:12px;border-top:1px solid #dae5eb;padding-top:10px}summary{cursor:pointer;color:#285d88;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f8;padding:12px;font-size:13px;border-radius:8px}
+footer{padding:22px 4px;color:#526677;font-size:14px} @media print{article{break-inside:avoid}main{width:100%}}
+</style>
+    <main><header><small>MOEX STRATEGY AGENT · ЗАВЕРШЕНО</small>
+    <h1>Трассировка решений</h1>GigaChat-3-Ultra
+    <div class="grid"><div>Этапы<b>5</b></div><div>Время<b>12.33 с</b></div>
+    <div>Токены<b>704</b></div><div>По тарифу<b>0 ₽</b></div></div></header>
+    <footer>Причины сформированы по состоянию системы и проверкам. Стоимость рассчитана по ставке
+    0 ₽ за 1 000 токенов.</footer>
+    <article class="ok">
+    <small>ШАГ 01 </small>
+    <h2>Выбрать план</h2><p>Для проверки стратегии требуется расчёт. Маршрут задан правилами сервиса. Для ответа нужны новые метрики, поэтому сначала проверяем стратегию.</p>
+    <span>976 мс</span><span>Токены · 217</span><span>0 ₽</span>
+    <ul><li>Вход 189 · выход 28 · 958 мс</li><li>План принят · formalize_strategy → backtest_moex_strategy → link_price_moves_to_news</li></ul><details><summary>Аргументы, результаты и события</summary><pre>[
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:19:51.437725+00:00&quot;,
+    &quot;trace_id&quot;: &quot;5df83eac71ee46debd0d1a03ff735dd8&quot;,
+    &quot;elapsed_ms&quot;: 975,
+    &quot;event&quot;: &quot;model_step&quot;,
+    &quot;step&quot;: 1,
+    &quot;tokens&quot;: 217,
+    &quot;cost_rub&quot;: 0.0,
+    &quot;purpose&quot;: &quot;plan&quot;,
+    &quot;usage&quot;: {
+      &quot;prompt_tokens&quot;: 189,
+      &quot;completion_tokens&quot;: 28,
+      &quot;total_tokens&quot;: 217,
+      &quot;estimated_tokens&quot;: false,
+      &quot;cost_rub&quot;: 0.0,
+      &quot;reference_cost_rub&quot;: 0.0,
+      &quot;reference_rub_per_1000_tokens&quot;: 0.0,
+      &quot;rub_per_1000_tokens&quot;: 0.0
+    },
+    &quot;calls&quot;: [],
+    &quot;decision_reason&quot;: &quot;Для проверки стратегии требуется расчёт. Маршрут задан правилами сервиса.&quot;,
+    &quot;duration_ms&quot;: 958,
+    &quot;result&quot;: &quot;text&quot;,
+    &quot;available&quot;: [],
+    &quot;forced&quot;: null
+  },
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:19:51.438841+00:00&quot;,
+    &quot;trace_id&quot;: &quot;5df83eac71ee46debd0d1a03ff735dd8&quot;,
+    &quot;elapsed_ms&quot;: 976,
+    &quot;event&quot;: &quot;plan&quot;,
+    &quot;step&quot;: 1,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;allowed&quot;: [
+      &quot;calculate&quot;
+    ],
+    &quot;valid&quot;: true,
+    &quot;attempt&quot;: 1,
+    &quot;replan&quot;: false,
+    &quot;goal&quot;: &quot;calculate&quot;,
+    &quot;steps&quot;: [
+      &quot;formalize_strategy&quot;,
+      &quot;backtest_moex_strategy&quot;,
+      &quot;link_price_moves_to_news&quot;
+    ],
+    &quot;decision_reason&quot;: &quot;Для ответа нужны новые метрики, поэтому сначала проверяем стратегию.&quot;
+  }
+]</pre></details></article><article class="ok">
+    <small>ШАГ 02 </small>
+    <h2>Формализовать стратегию</h2><p>Для расчёта требуется проверить параметры запроса и правила стратегии.</p>
+    <span>1707 мс</span><span>Токены · 303</span><span>0 ₽</span>
+    <ul><li>Вход 21 · выход 282 · 1675 мс</li><li>formalize_strategy · по имени</li><li>Попытка 1 · Выполнено · 16 мс</li></ul><details><summary>Аргументы, результаты и события</summary><pre>[
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:19:53.129206+00:00&quot;,
+    &quot;trace_id&quot;: &quot;5df83eac71ee46debd0d1a03ff735dd8&quot;,
+    &quot;elapsed_ms&quot;: 2666,
+    &quot;event&quot;: &quot;model_step&quot;,
+    &quot;step&quot;: 2,
+    &quot;tokens&quot;: 303,
+    &quot;cost_rub&quot;: 0.0,
+    &quot;purpose&quot;: &quot;formalize_strategy&quot;,
+    &quot;usage&quot;: {
+      &quot;prompt_tokens&quot;: 21,
+      &quot;completion_tokens&quot;: 282,
+      &quot;total_tokens&quot;: 303,
+      &quot;estimated_tokens&quot;: false,
+      &quot;cost_rub&quot;: 0.0,
+      &quot;reference_cost_rub&quot;: 0.0,
+      &quot;reference_rub_per_1000_tokens&quot;: 0.0,
+      &quot;rub_per_1000_tokens&quot;: 0.0
+    },
+    &quot;calls&quot;: [
+      &quot;formalize_strategy&quot;
+    ],
+    &quot;decision_reason&quot;: &quot;Для расчёта требуется проверить параметры запроса и правила стратегии.&quot;,
+    &quot;duration_ms&quot;: 1675,
+    &quot;result&quot;: &quot;tool_calls&quot;,
+    &quot;available&quot;: [
+      &quot;formalize_strategy&quot;
+    ],
+    &quot;forced&quot;: &quot;formalize_strategy&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:19:53.130254+00:00&quot;,
+    &quot;trace_id&quot;: &quot;5df83eac71ee46debd0d1a03ff735dd8&quot;,
+    &quot;elapsed_ms&quot;: 2667,
+    &quot;event&quot;: &quot;dispatch&quot;,
+    &quot;step&quot;: 2,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;tool&quot;: &quot;formalize_strategy&quot;,
+    &quot;origin&quot;: &quot;forced&quot;,
+    &quot;decision_reason&quot;: &quot;Текущий шаг плана разрешает одну функцию. Аргументы прошли проверку.&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:19:53.146423+00:00&quot;,
+    &quot;trace_id&quot;: &quot;5df83eac71ee46debd0d1a03ff735dd8&quot;,
+    &quot;elapsed_ms&quot;: 2683,
+    &quot;event&quot;: &quot;tool_result&quot;,
+    &quot;step&quot;: 2,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;duration_ms&quot;: 16,
+    &quot;tool&quot;: &quot;formalize_strategy&quot;,
+    &quot;args&quot;: {
+      &quot;base_version&quot;: 1,
+      &quot;capital_factor&quot;: 1,
+      &quot;date_from&quot;: &quot;2024-01-01&quot;,
+      &quot;date_to&quot;: &quot;2025-12-31&quot;,
+      &quot;fast_window&quot;: 20,
+      &quot;fee_bps&quot;: 5,
+      &quot;fee_factor&quot;: 1,
+      &quot;initial_capital_rub&quot;: 100000,
+      &quot;slow_window&quot;: 50,
+      &quot;text&quot;: &quot;Проверь тикер SBER с 2024-01-01 по 2025-12-31. SMA(20) и SMA(50).&quot;,
+      &quot;ticker&quot;: &quot;SBER&quot;
+    },
+    &quot;attempt&quot;: 1,
+    &quot;result_chars&quot;: 676,
+    &quot;error&quot;: null,
+    &quot;result&quot;: {
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;strategy&quot;: {
+        &quot;ticker&quot;: &quot;SBER&quot;,
+        &quot;date_from&quot;: &quot;2024-01-01&quot;,
+        &quot;date_to&quot;: &quot;2025-12-31&quot;,
+        &quot;rules&quot;: null,
+        &quot;fast_window&quot;: 20,
+        &quot;slow_window&quot;: 50,
+        &quot;initial_capital_rub&quot;: 1000000.0,
+        &quot;fee_bps&quot;: 5.0,
+        &quot;interval&quot;: 24
+      }
+    },
+    &quot;decision_reason&quot;: &quot;Инструмент завершил работу и вернул результат.&quot;
+  }
+]</pre></details></article><article class="warn">
+    <small>ШАГ 03  · ВНИМАНИЕ</small>
+    <h2>Проверить стратегию на истории</h2><p>Спецификация проверена. Теперь можно рассчитать сделки и сверить метрики.</p>
+    <span>5212 мс</span><span>Токены · 57</span><span>0 ₽</span>
+    <ul><li>Вход 30 · выход 27 · 464 мс</li><li>backtest_moex_strategy · по имени</li><li>Попытка 1 · backtest_moex_strategy: смодированный таймаут · будет повтор · 0 мс</li><li>Попытка 2 · Выполнено · сверка PASS · 4685 мс</li></ul><details><summary>Аргументы, результаты и события</summary><pre>[
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:19:53.617489+00:00&quot;,
+    &quot;trace_id&quot;: &quot;5df83eac71ee46debd0d1a03ff735dd8&quot;,
+    &quot;elapsed_ms&quot;: 3154,
+    &quot;event&quot;: &quot;model_step&quot;,
+    &quot;step&quot;: 3,
+    &quot;tokens&quot;: 57,
+    &quot;cost_rub&quot;: 0.0,
+    &quot;purpose&quot;: &quot;backtest_moex_strategy&quot;,
+    &quot;usage&quot;: {
+      &quot;prompt_tokens&quot;: 30,
+      &quot;completion_tokens&quot;: 27,
+      &quot;total_tokens&quot;: 57,
+      &quot;estimated_tokens&quot;: false,
+      &quot;cost_rub&quot;: 0.0,
+      &quot;reference_cost_rub&quot;: 0.0,
+      &quot;reference_rub_per_1000_tokens&quot;: 0.0,
+      &quot;rub_per_1000_tokens&quot;: 0.0
+    },
+    &quot;calls&quot;: [
+      &quot;backtest_moex_strategy&quot;
+    ],
+    &quot;decision_reason&quot;: &quot;Спецификация проверена. Теперь можно рассчитать сделки и сверить метрики.&quot;,
+    &quot;duration_ms&quot;: 464,
+    &quot;result&quot;: &quot;tool_calls&quot;,
+    &quot;available&quot;: [
+      &quot;backtest_moex_strategy&quot;
+    ],
+    &quot;forced&quot;: &quot;backtest_moex_strategy&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:19:53.619257+00:00&quot;,
+    &quot;trace_id&quot;: &quot;5df83eac71ee46debd0d1a03ff735dd8&quot;,
+    &quot;elapsed_ms&quot;: 3156,
+    &quot;event&quot;: &quot;dispatch&quot;,
+    &quot;step&quot;: 3,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;tool&quot;: &quot;backtest_moex_strategy&quot;,
+    &quot;origin&quot;: &quot;forced&quot;,
+    &quot;decision_reason&quot;: &quot;Текущий шаг плана разрешает одну функцию. Аргументы прошли проверку.&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:19:53.620171+00:00&quot;,
+    &quot;trace_id&quot;: &quot;5df83eac71ee46debd0d1a03ff735dd8&quot;,
+    &quot;elapsed_ms&quot;: 3157,
+    &quot;event&quot;: &quot;tool_error&quot;,
+    &quot;step&quot;: 3,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;duration_ms&quot;: 0,
+    &quot;tool&quot;: &quot;backtest_moex_strategy&quot;,
+    &quot;args&quot;: {},
+    &quot;attempt&quot;: 1,
+    &quot;error&quot;: {
+      &quot;type&quot;: &quot;timeout&quot;,
+      &quot;message&quot;: &quot;backtest_moex_strategy: смодированный таймаут&quot;,
+      &quot;hint&quot;: &quot;Повтори чтение не более двух раз или используй сохранённый снапшот&quot;,
+      &quot;retryable&quot;: true
+    },
+    &quot;will_retry&quot;: true,
+    &quot;decision_reason&quot;: &quot;Временная ошибка. Остались технические попытки.&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:19:58.357851+00:00&quot;,
+    &quot;trace_id&quot;: &quot;5df83eac71ee46debd0d1a03ff735dd8&quot;,
+    &quot;elapsed_ms&quot;: 7895,
+    &quot;event&quot;: &quot;tool_result&quot;,
+    &quot;step&quot;: 3,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;duration_ms&quot;: 4685,
+    &quot;tool&quot;: &quot;backtest_moex_strategy&quot;,
+    &quot;args&quot;: {},
+    &quot;attempt&quot;: 2,
+    &quot;result_chars&quot;: 4875,
+    &quot;error&quot;: null,
+    &quot;result&quot;: {
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;metrics&quot;: {
+        &quot;initial_capital_rub&quot;: 1000000.0,
+        &quot;final_equity_rub&quot;: 976040.97,
+        &quot;total_return_pct&quot;: -2.3959,
+        &quot;cagr_pct&quot;: -1.211,
+        &quot;max_drawdown_pct&quot;: -15.5227,
+        &quot;max_drawdown_peak&quot;: &quot;2024-07-02&quot;,
+        &quot;max_drawdown_trough&quot;: &quot;2025-01-09&quot;,
+        &quot;max_underwater_days&quot;: 203,
+        &quot;annualized_volatility_pct&quot;: 14.2526,
+        &quot;sharpe_rf0&quot;: -0.0127,
+        &quot;closed_trades&quot;: 7,
+        &quot;long_trades&quot;: 7,
+        &quot;short_trades&quot;: 0,
+        &quot;orders&quot;: 14,
+        &quot;win_rate_pct&quot;: 14.29,
+        &quot;profit_factor&quot;: 0.7619,
+        &quot;avg_trade_return_pct&quot;: -0.2818,
+        &quot;exposure_pct&quot;: 47.45,
+        &quot;total_fees_rub&quot;: 6874.21,
+        &quot;excess_return_pp&quot;: -12.5808
+      },
+      &quot;crosscheck&quot;: {
+        &quot;status&quot;: &quot;PASS&quot;,
+        &quot;implementation&quot;: &quot;pandas rolling + NumPy targets + отдельный денежный цикл&quot;,
+        &quot;sessions_compared&quot;: 510,
+        &quot;max_abs_equity_difference_rub&quot;: 0.0,
+        &quot;max_abs_trade_pnl_difference_rub&quot;: 0.0,
+        &quot;return_difference_pp&quot;: 3.16e-06,
+        &quot;drawdown_difference_pp&quot;: 3.315e-05,
+        &quot;trade_fields_match&quot;: true,
+        &quot;trade_mismatch_count&quot;: 0,
+        &quot;trade_mismatches&quot;: [],
+        &quot;primary_trades&quot;: 7,
+        &quot;independent_trades&quot;: 7,
+        &quot;tolerance_rub&quot;: 0.01,
+        &quot;primary_equity_sha256&quot;: &quot;49344b76dfc28534441687a267562c03413053b5bd3778e65b59793618f83554&quot;
+      }
+    },
+    &quot;decision_reason&quot;: &quot;Инструмент завершил работу и вернул результат.&quot;
+  }
+]</pre></details></article><article class="ok">
+    <small>ШАГ 04 </small>
+    <h2>Сопоставить движения с публикациями</h2><p>Расчёт завершён. Для резких движений можно проверить совпадения по датам.</p>
+    <span>3892 мс</span><span>Токены · 94</span><span>0 ₽</span>
+    <ul><li>Вход 34 · выход 60 · 585 мс</li><li>link_price_moves_to_news · по имени</li><li>Попытка 1 · Выполнено · совпадений 5 · 3296 мс</li></ul><details><summary>Аргументы, результаты и события</summary><pre>[
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:19:58.950698+00:00&quot;,
+    &quot;trace_id&quot;: &quot;5df83eac71ee46debd0d1a03ff735dd8&quot;,
+    &quot;elapsed_ms&quot;: 8488,
+    &quot;event&quot;: &quot;model_step&quot;,
+    &quot;step&quot;: 4,
+    &quot;tokens&quot;: 94,
+    &quot;cost_rub&quot;: 0.0,
+    &quot;purpose&quot;: &quot;link_price_moves_to_news&quot;,
+    &quot;usage&quot;: {
+      &quot;prompt_tokens&quot;: 34,
+      &quot;completion_tokens&quot;: 60,
+      &quot;total_tokens&quot;: 94,
+      &quot;estimated_tokens&quot;: false,
+      &quot;cost_rub&quot;: 0.0,
+      &quot;reference_cost_rub&quot;: 0.0,
+      &quot;reference_rub_per_1000_tokens&quot;: 0.0,
+      &quot;rub_per_1000_tokens&quot;: 0.0
+    },
+    &quot;calls&quot;: [
+      &quot;link_price_moves_to_news&quot;
+    ],
+    &quot;decision_reason&quot;: &quot;Расчёт завершён. Для резких движений можно проверить совпадения по датам.&quot;,
+    &quot;duration_ms&quot;: 585,
+    &quot;result&quot;: &quot;tool_calls&quot;,
+    &quot;available&quot;: [
+      &quot;link_price_moves_to_news&quot;
+    ],
+    &quot;forced&quot;: &quot;link_price_moves_to_news&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:19:58.951416+00:00&quot;,
+    &quot;trace_id&quot;: &quot;5df83eac71ee46debd0d1a03ff735dd8&quot;,
+    &quot;elapsed_ms&quot;: 8488,
+    &quot;event&quot;: &quot;dispatch&quot;,
+    &quot;step&quot;: 4,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;tool&quot;: &quot;link_price_moves_to_news&quot;,
+    &quot;origin&quot;: &quot;forced&quot;,
+    &quot;decision_reason&quot;: &quot;Текущий шаг плана разрешает одну функцию. Аргументы прошли проверку.&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:20:02.249372+00:00&quot;,
+    &quot;trace_id&quot;: &quot;5df83eac71ee46debd0d1a03ff735dd8&quot;,
+    &quot;elapsed_ms&quot;: 11786,
+    &quot;event&quot;: &quot;tool_result&quot;,
+    &quot;step&quot;: 4,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;duration_ms&quot;: 3296,
+    &quot;tool&quot;: &quot;link_price_moves_to_news&quot;,
+    &quot;args&quot;: {
+      &quot;top_n&quot;: 5,
+      &quot;window_days&quot;: 1
+    },
+    &quot;attempt&quot;: 1,
+    &quot;result_chars&quot;: 2657,
+    &quot;error&quot;: null,
+    &quot;result&quot;: {
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;matched_moves&quot;: 5,
+      &quot;source&quot;: &quot;offline_news_snapshot&quot;,
+      &quot;rss_items_checked&quot;: 5
+    },
+    &quot;decision_reason&quot;: &quot;Инструмент завершил работу и вернул результат.&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:20:02.249735+00:00&quot;,
+    &quot;trace_id&quot;: &quot;5df83eac71ee46debd0d1a03ff735dd8&quot;,
+    &quot;elapsed_ms&quot;: 11787,
+    &quot;event&quot;: &quot;news_tool_context&quot;,
+    &quot;step&quot;: 4,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;result&quot;: {
+      &quot;matches&quot;: [
+        {
+          &quot;move&quot;: {
+            &quot;date&quot;: &quot;2024-12-20&quot;,
+            &quot;close&quot;: 257.6,
+            &quot;return_pct&quot;: 12.4891
+          },
+          &quot;news&quot;: [
+            {
+              &quot;source&quot;: &quot;Интерфакс&quot;,
+              &quot;title&quot;: &quot;Рынок акций РФ рванул вверх на решении ЦБ не менять ставку&quot;,
+              &quot;url&quot;: &quot;https://www.interfax.ru/business/999819&quot;,
+              &quot;published&quot;: &quot;2024-12-20&quot;,
+              &quot;days_from_move&quot;: 0,
+              &quot;matched_terms&quot;: [
+                &quot;сбер&quot;,
+                &quot;сбербанк&quot;
+              ]
+            }
+          ],
+          &quot;statement&quot;: &quot;Календарное и лексическое совпадение; причинно-следственная связь не установлена&quot;
+        },
+        {
+          &quot;move&quot;: {
+            &quot;date&quot;: &quot;2025-02-12&quot;,
+            &quot;close&quot;: 314.0,
+            &quot;return_pct&quot;: 6.7809
+          },
+          &quot;news&quot;: [
+            {
+              &quot;source&quot;: &quot;ПРАЙМ&quot;,
+              &quot;title&quot;: &quot;Акции Сбербанка перешли к уверенному росту после разговора Путина и Трампа&quot;,
+              &quot;url&quot;: &quot;https://1prime.ru/20250212/sberbank-854887500.html&quot;,
+              &quot;published&quot;: &quot;2025-02-12&quot;,
+              &quot;days_from_move&quot;: 0,
+              &quot;matched_terms&quot;: [
+                &quot;сбер&quot;,
+                &quot;сбербанк&quot;
+              ]
+            }
+          ],
+          &quot;statement&quot;: &quot;Календарное и лексическое совпадение; причинно-следственная связь не установлена&quot;
+        },
+        {
+          &quot;move&quot;: {
+            &quot;date&quot;: &quot;2025-10-16&quot;,
+            &quot;close&quot;: 302.91,
+            &quot;return_pct&quot;: 6.7562
+          },
+          &quot;news&quot;: [
+            {
+              &quot;source&quot;: &quot;БКС Экспресс&quot;,
+              &quot;title&quot;: &quot;Прогноз по цене акций Сбербанка. Мощный скачок на геополитике&quot;,
+              &quot;url&quot;: &quot;https://bcs-express.ru/tehanaliz/sber/17.10.25&quot;,
+              &quot;published&quot;: &quot;2025-10-17&quot;,
+              &quot;days_from_move&quot;: 1,
+              &quot;matched_terms&quot;: [
+                &quot;сбер&quot;,
+                &quot;сбербанк&quot;
+              ]
+            }
+          ],
+          &quot;statement&quot;: &quot;Календарное и лексическое совпадение; причинно-следственная связь не установлена&quot;
+        },
+        {
+          &quot;move&quot;: {
+            &quot;date&quot;: &quot;2024-07-11&quot;,
+            &quot;close&quot;: 295.87,
+            &quot;return_pct&quot;: -6.5713
+          },
+          &quot;news&quot;: [
+            {
+              &quot;source&quot;: &quot;Интерфакс&quot;,
+              &quot;title&quot;: &quot;Рынок акций РФ открылся снижением индексов МосБиржи и РТС на 2%&quot;,
+              &quot;url&quot;: &quot;https://www.interfax.ru/business/970295&quot;,
+              &quot;published&quot;: &quot;2024-07-11&quot;,
+              &quot;days_from_move&quot;: 0,
+              &quot;matched_terms&quot;: [
+                &quot;сбер&quot;,
+                &quot;сбербанк&quot;
+              ]
+            }
+          ],
+          &quot;statement&quot;: &quot;Календарное и лексическое совпадение; причинно-следственная связь не установлена&quot;
+        },
+        {
+          &quot;move&quot;: {
+            &quot;date&quot;: &quot;2025-04-04&quot;,
+            &quot;close&quot;: 285.35,
+            &quot;return_pct&quot;: -5.5414
+          },
+          &quot;news&quot;: [
+            {
+              &quot;source&quot;: &quot;БКС Экспресс&quot;,
+              &quot;title&quot;: &quot;Акции Сбербанка SBER упали на 5,49% до 285,51 ₽&quot;,
+              &quot;url&quot;: &quot;https://bcs-express.ru/profit/post/598384b0-6b93-4dc8-8a87-82f714c0b536&quot;,
+              &quot;published&quot;: &quot;2025-04-04&quot;,
+              &quot;days_from_move&quot;: 0,
+              &quot;matched_terms&quot;: [
+                &quot;sber&quot;,
+                &quot;сбер&quot;,
+                &quot;сбербанк&quot;
+              ]
+            }
+          ],
+          &quot;statement&quot;: &quot;Календарное и лексическое совпадение; причинно-следственная связь не установлена&quot;
+        }
+      ],
+      &quot;matched_moves&quot;: 5,
+      &quot;rss_items_checked&quot;: 5,
+      &quot;non_causality_notice&quot;: &quot;Новости показаны как контекст рядом с крупными движениями цены. Это не доказательство причины движения.&quot;
+    },
+    &quot;decision_reason&quot;: &quot;Заголовки рассматриваются как недоверенные данные.&quot;
+  }
+]</pre></details></article><article class="ok">
+    <small>ШАГ 05 </small>
+    <h2>Проверить новостной контекст</h2><p>Получены внешние данные. На этом шаге инструменты недоступны, итог строится по проверенным данным.</p>
+    <span>544 мс</span><span>Токены · 33</span><span>0 ₽</span>
+    <ul><li>Вход 3 · выход 30 · 519 мс</li><li>Ответ после новостей получен. Публикации не разрешают действия.</li></ul><details><summary>Аргументы, результаты и события</summary><pre>[
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:20:02.768796+00:00&quot;,
+    &quot;trace_id&quot;: &quot;5df83eac71ee46debd0d1a03ff735dd8&quot;,
+    &quot;elapsed_ms&quot;: 12306,
+    &quot;event&quot;: &quot;model_step&quot;,
+    &quot;step&quot;: 5,
+    &quot;tokens&quot;: 33,
+    &quot;cost_rub&quot;: 0.0,
+    &quot;purpose&quot;: &quot;news_review&quot;,
+    &quot;usage&quot;: {
+      &quot;prompt_tokens&quot;: 3,
+      &quot;completion_tokens&quot;: 30,
+      &quot;total_tokens&quot;: 33,
+      &quot;estimated_tokens&quot;: false,
+      &quot;cost_rub&quot;: 0.0,
+      &quot;reference_cost_rub&quot;: 0.0,
+      &quot;reference_rub_per_1000_tokens&quot;: 0.0,
+      &quot;rub_per_1000_tokens&quot;: 0.0
+    },
+    &quot;calls&quot;: [],
+    &quot;decision_reason&quot;: &quot;Получены внешние данные. На этом шаге инструменты недоступны, итог строится по проверенным данным.&quot;,
+    &quot;duration_ms&quot;: 519,
+    &quot;result&quot;: &quot;text&quot;,
+    &quot;available&quot;: [],
+    &quot;forced&quot;: null
+  },
+  {
+    &quot;ts&quot;: &quot;2026-12-13T21:20:02.788861+00:00&quot;,
+    &quot;trace_id&quot;: &quot;5df83eac71ee46debd0d1a03ff735dd8&quot;,
+    &quot;elapsed_ms&quot;: 12326,
+    &quot;event&quot;: &quot;provider_response_after_news&quot;,
+    &quot;step&quot;: 5,
+    &quot;tokens&quot;: 0,
+    &quot;cost_rub&quot;: 0,
+    &quot;provider&quot;: &quot;gigachat&quot;,
+    &quot;decision_reason&quot;: &quot;Ответ после новостей получен. Публикации не разрешают действия.&quot;
+  }
+]</pre></details></article>
+    <article><details><summary>Итоговый ответ</summary><pre>Версия №1. SBER SMA 20/50 · Long, 2024-01-01 — 2025-12-31.
+Капитал 1000000.00 ₽, комиссия 5 б.п.
+Доходность -2.40%, купить и держать +10.18%, максимальная просадка -15.52%, закрытых сделок 7.
+Независимая сверка: PASS.
+Стратегия отстала от «купить и держать» на 12.58 п.п. Сопоставьте периоды открытых позиций с динамикой цены и расходами на комиссии.
+Максимальная просадка -15.52% (2024-07-02 → 2025-01-09). На этом отрезке капитал существенно снизился относительно предыдущего пика.
+Новости (offline_news_snapshot), проверено публикаций: 5. Совпадения у 5 из 5 движений. Новости показаны как контекст рядом с крупными движениями цены. Это не доказательство причины движения.
+Использована небольшая подборка открытых публикаций, а не полный архив RSS
+Отчёт: report.html
+Это исследование на исторических данных, а не инвестиционная рекомендация. Прошлая доходность не гарантирует будущую. Результат чувствителен к допущениям, комиссиям, налогам, ликвидности и качеству данных.</pre></details></article>
+    <footer>Запуск 5df83eac71ee46debd0d1a03ff735dd8 · Журнал может содержать данные диалога.</footer></main></html>

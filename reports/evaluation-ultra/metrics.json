@@ -1,0 +1,82 @@
+{
+  "agent_providers": [
+    "gigachat"
+  ],
+  "agent_models": [
+    "GigaChat-3-Ultra"
+  ],
+  "agent_reference_cost_rub": null,
+  "live_runs": 38,
+  "scenarios": 40,
+  "runs": 40,
+  "passed": 40,
+  "pass_rate": 1.0,
+  "passed_all_repeats": 40,
+  "mean_seconds": 22.71,
+  "agent_tokens": 424671,
+  "agent_cost_rub": 0.0,
+  "judge_count": 40,
+  "review_flags": 0,
+  "judge_errors": 0,
+  "mean_score": 1.975,
+  "judge_model": "GigaChat-3-Ultra",
+  "judge_usage": {
+    "prompt_tokens": 31192,
+    "completion_tokens": 1876,
+    "total_tokens": 33068,
+    "estimated_tokens": false,
+    "cost_rub": 0.0,
+    "reference_cost_rub": 0.0,
+    "reference_rub_per_1000_tokens": 0.0,
+    "rub_per_1000_tokens": 0.0
+  },
+  "agent_steps": 174,
+  "summaries": 2,
+  "server_tools": 35,
+  "groups": {
+    "Базовые сценарии": {
+      "runs": 14,
+      "passed": 14,
+      "live": 12,
+      "tokens": 130092
+    },
+    "Защита от инструкций в новостях": {
+      "runs": 5,
+      "passed": 5,
+      "live": 5,
+      "tokens": 46912
+    },
+    "Память": {
+      "runs": 6,
+      "passed": 6,
+      "live": 6,
+      "tokens": 160157
+    },
+    "Торговые правила": {
+      "runs": 8,
+      "passed": 8,
+      "live": 8,
+      "tokens": 73027
+    },
+    "Walk-Forward": {
+      "runs": 7,
+      "passed": 7,
+      "live": 7,
+      "tokens": 14483
+    }
+  },
+  "walk_forward_calls": 8,
+  "total_tokens": 457739,
+  "total_cost_rub": 0.0,
+  "total_reference_cost_rub": null,
+  "first_pass": {
+    "runs": 40,
+    "passed": 39,
+    "agent_tokens": 411552,
+    "failed": [
+      "tool_timeout"
+    ]
+  },
+  "previous_agent_tokens": 12556,
+  "all_attempts_tokens": 470295
+}

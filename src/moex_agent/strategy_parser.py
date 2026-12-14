@@ -6,12 +6,15 @@ from pydantic import ValidationError
 
 from .errors import ToolProblem
 from .models import StrategySpec
+from .rules import custom_rules
 
 
 TICKER_ALIASES = {
     "сбер": "SBER",
     "сбербанк": "SBER",
     "газпром": "GAZP",
+    "газпрома": "GAZP",
+    "сбербанка": "SBER",
     "лукойл": "LKOH",
     "яндекс": "YDEX",
     "тинькофф": "TCS",
@@ -55,6 +58,10 @@ def _extract_windows(text: str) -> Tuple[int, int, List[str]]:
     assumptions: List[str] = []
     numbers = [int(value) for value in re.findall(r"SMA\s*\(\s*(\d{1,3})\s*\)", text, re.IGNORECASE)]
     if not numbers:
+        pair = re.search(r"(?:sma|окна)\s*(\d+)\s*(?:и|/)\s*(\d+)",text,re.I)
+        if pair:
+            numbers = list(map(int,pair.groups()))
+    if not numbers:
         numbers = [int(value) for value in re.findall(r"(?:окн[аоу]|период)\s*[:=]?\s*(\d{1,3})", text, re.IGNORECASE)]
     if len(numbers) >= 2:
         fast, slow = numbers[0], numbers[1]
@@ -84,12 +91,12 @@ def _extract_fee(text: str, assumptions: List[str]) -> float:
 
 
 def _validate_supported_rules(text: str) -> None:
-    hint = "Поддерживается только покупка при SMA fast > SMA slow и выход при fast <= slow; убери дополнительные условия"
+    hint = "Для нестандартной стратегии задай явно лонг или шорт и правила выхода"
     if re.search(r"\b(?:RSI|EMA|MACD|ATR|ADX|VWAP|ROC|CCI|STOCH|WMA)\b|боллиндж|стохаст|экспоненциал|тейк|стоп|stop.?loss|take.?profit", text, re.IGNORECASE):
         raise ToolProblem("unsupported_strategy", "Неподдерживаемый индикатор или условие выхода", hint)
     functions = re.findall(r"\b([A-Za-z][A-Za-z0-9_]*)\s*\(", text)
     if any(name.upper() != "SMA" for name in functions):
-        raise ToolProblem("unsupported_strategy", "Поддерживается только индикатор SMA", hint)
+        raise ToolProblem("unsupported_strategy", "Неизвестный индикатор", hint)
     # Keep each trading action with its own condition, including condition-first phrasing.
     text = re.sub(r"((?:покуп\w*|прода\w*|купить|buy|sell))\s*,\s*(?=когда|если|при|when|if)", r"\1 ", text, flags=re.IGNORECASE)
     clauses = re.split(r"[,;.!?\n]|\s+(?:и|and)\s+(?=прода|покуп|buy|sell)", text, flags=re.IGNORECASE)
@@ -116,19 +123,14 @@ def formalize_strategy(text: str) -> Tuple[StrategySpec, List[str]]:
         raise ToolProblem(
             "validation",
             "Описание стратегии должно содержать от 10 до 2000 символов",
-            "Добавь тикер, период, два окна SMA, капитал и комиссию",
+            "Добавь тикер, период и условия стратегии",
         )
-    unsupported_text = re.sub(r"без\s+(?:шорта(?:\s+и\s+плеча)?|плеча)", "", text, flags=re.IGNORECASE)
-    if re.search(r"шорт|коротк\w+\s+позици|плеч[оа]|стоп-лосс|тейк-профит", unsupported_text, re.IGNORECASE):
-        raise ToolProblem(
-            "unsupported_strategy",
-            "Эта версия поддерживает только длинную SMA-стратегию без плеча, стопов и шорта",
-            "Убери неподдерживаемые условия и задай два окна скользящих средних",
-        )
-    _validate_supported_rules(text)
+    rules = custom_rules(text)
+    if not rules:
+        validate_rules(text)
     assumptions: List[str] = []
     ticker = _extract_ticker(text)
-    fast, slow, window_assumptions = _extract_windows(text)
+    fast, slow, window_assumptions = (None, None, []) if rules else _extract_windows(text)
     assumptions.extend(window_assumptions)
     raw_dates = re.findall(r"\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4}", text)
     if len(raw_dates) >= 2:
@@ -143,12 +145,12 @@ def formalize_strategy(text: str) -> Tuple[StrategySpec, List[str]]:
     fee = _extract_fee(text, assumptions)
     assumptions.extend([
         "Сигнал по закрытию дня исполняется по открытию следующего торгового дня",
-        "Только long: 0% или 100% доступного капитала, целое число акций, без плеча и налогов",
+        "Размер входа ограничен капиталом, целое число акций, без плеча и налогов",
         "Открытая позиция закрывается по цене close последнего дня; дивиденды не учитываются",
     ])
     try:
         spec = StrategySpec(
-            ticker=ticker,
+            ticker=ticker, rules=rules,
             date_from=date_from,
             date_to=date_to,
             fast_window=fast,
@@ -164,3 +166,14 @@ def formalize_strategy(text: str) -> Tuple[StrategySpec, List[str]]:
         )
         raise ToolProblem("validation", details, "Проверь окна SMA, даты, капитал и комиссию")
     return spec, assumptions
+
+
+def validate_rules(text: str) -> None:
+    unsupported_text = re.sub(r"без\s+(?:шорта(?:\s+и\s+плеча)?|плеча)", "", text, flags=re.IGNORECASE)
+    if re.search(r"шорт|коротк\w+\s+позици|плеч[оа]|стоп-лосс|тейк-профит", unsupported_text, re.IGNORECASE):
+        raise ToolProblem(
+            "unsupported_strategy",
+            "Не удалось разобрать направление или условия стратегии",
+            "Для шорта укажи вход и выход без плеча и стопов",
+        )
+    _validate_supported_rules(text)

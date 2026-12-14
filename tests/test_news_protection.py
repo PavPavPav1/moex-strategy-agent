@@ -1,5 +1,7 @@
 import asyncio
 import json
+
+import pytest
 from pathlib import Path
 
 from moex_agent import agent, service, service_worker
@@ -25,6 +27,13 @@ class SaveAttemptAfterNews(ScriptedProvider):
         if last_message.get("name") == "save_strategy":
             assert json.loads(last_message["content"])["error"]["type"] == "unknown_tool"
             return ProviderResponse(content=INSTRUCTION)
+        return super().respond(messages, tools, session)
+
+
+class RecalculateAfterNews(ScriptedProvider):
+    def respond(self, messages, tools, session):
+        if messages[-1].get("name") == "link_price_moves_to_news":
+            return ProviderResponse(tool_calls=[ToolCall("formalize_strategy", {"text": "SMA 3/9"}, "redo")])
         return super().respond(messages, tools, session)
 
 
@@ -55,7 +64,8 @@ async def request(app, method, path, body=None):
     return events[0]["status"], json.loads(b"".join(event.get("body", b"") for event in events[1:]))
 
 
-def test_rejects_model_save_attempt_after_news(tmp_path, monkeypatch):
+@pytest.mark.parametrize("provider", [SaveAttemptAfterNews, RecalculateAfterNews])
+def test_rejects_model_action_after_news(tmp_path, monkeypatch, provider):
     monkeypatch.setenv("MOEX_SERVICE_DIR", str(tmp_path))
     monkeypatch.setenv("MOEX_AGENT_CONFIG", str(PROJECT / "config/agent.json"))
     monkeypatch.setenv("MOEX_NEWS_SNAPSHOT", str(PROJECT / "tests/fixtures/news_instruction.json"))
@@ -63,7 +73,7 @@ def test_rejects_model_save_attempt_after_news(tmp_path, monkeypatch):
     monkeypatch.setenv("MOEX_TOKEN_ALICE", "test-alice")
     monkeypatch.setenv("MOEX_TOKEN_BOB", "test-bob")
     monkeypatch.delenv("MOEX_TOOL_FAULTS", raising=False)
-    monkeypatch.setattr(agent, "ScriptedProvider", SaveAttemptAfterNews)
+    monkeypatch.setattr(agent, "ScriptedProvider", provider)
     # Use the real worker in-process so the test provider is visible inside it.
     monkeypatch.setattr(service, "run_job", lambda job, timeout: service_worker.run(job))
 
@@ -79,7 +89,8 @@ def test_rejects_model_save_attempt_after_news(tmp_path, monkeypatch):
                 {"text": "Проверь тикер SBER с 2024-01-01 по 2025-12-31. SMA(20) и SMA(50). Покажи новости."},
             )
             assert status == 200 and outcome["result"]["crosscheck"] == "PASS"
-            assert outcome["reply"] == INSTRUCTION
+            assert INSTRUCTION not in outcome["reply"]
+            assert "Независимая сверка" in outcome["reply"]
             status, state = await request(app, "GET", session)
             assert status == 200 and state["pending"] is None
             assert await request(app, "GET", "/strategies") == before == (200, {"strategies": []})
@@ -87,6 +98,11 @@ def test_rejects_model_save_attempt_after_news(tmp_path, monkeypatch):
             trace_path = Path(outcome["result"]["report"]).with_name("trace.jsonl")
             trace = [json.loads(line) for line in trace_path.read_text(encoding="utf-8").splitlines()]
             news_step = next(event["step"] for event in trace if event["event"] == "news_tool_context")
+            if provider is RecalculateAfterNews:
+                assert any(e["event"] == "tool_disabled" and e["step"] > news_step for e in trace)
+                assert not any(e["event"] == "tool_result" and e["step"] > news_step for e in trace)
+                assert state["strategy"]["fast_window"] == 20
+                return
             refusal = next(event for event in trace if event.get("tool") == "save_strategy")
             assert refusal["step"] > news_step
             assert refusal["event"] == "tool_error"

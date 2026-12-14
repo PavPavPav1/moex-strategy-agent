@@ -1,0 +1,382 @@
+{
+  "trace_id": "1d808afa9afe4f35bfa7170b808f9bcc",
+  "model": "GigaChat-3-Ultra",
+  "status": "completed",
+  "answer": "Сравнение невозможно. Версия №2 отсутствует в этой сессии.\nУспешных расчётов в сессии: 1.\n№1 · SBER SMA 20/50 · Long, 2024-01-01 — 2025-12-31, капитал 750000.00 ₽, комиссия 7 б.п. Доходность -2.67%, максимальная просадка -15.59%, сделок 7.\nЭто исследование на исторических данных, а не инвестиционная рекомендация. Прошлая доходность не гарантирует будущую. Результат чувствителен к допущениям, комиссиям, налогам, ликвидности и качеству данных.",
+  "usage": {
+    "prompt_tokens": 2127,
+    "completion_tokens": 158,
+    "total_tokens": 2285,
+    "estimated_tokens": false,
+    "cost_rub": 0.0,
+    "reference_cost_rub": 0.0,
+    "reference_rub_per_1000_tokens": 0.0,
+    "rub_per_1000_tokens": 0.0
+  },
+  "duration_ms": 3031,
+  "steps": [
+    {
+      "step": 0,
+      "goal": "Подготовка контекста",
+      "decision_reason": "Для продолжения диалога восстановлены данные сессии.",
+      "tokens": 0,
+      "cost_rub": 0,
+      "duration_ms": 1,
+      "events": [
+        {
+          "ts": "2026-12-13T21:20:59.048804+00:00",
+          "trace_id": "1d808afa9afe4f35bfa7170b808f9bcc",
+          "elapsed_ms": 1,
+          "event": "memory_context",
+          "step": 0,
+          "tokens": 0,
+          "cost_rub": 0,
+          "recent_turns": 1,
+          "versions": 1,
+          "summary_chars": 0,
+          "decision_reason": "Для продолжения диалога восстановлены данные сессии."
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "goal": "Выбрать план",
+      "decision_reason": "История запрошена как запасной вариант. Сначала нужно сравнить версии.",
+      "tokens": 300,
+      "cost_rub": 0.0,
+      "duration_ms": 720,
+      "events": [
+        {
+          "ts": "2026-12-13T21:20:59.768127+00:00",
+          "trace_id": "1d808afa9afe4f35bfa7170b808f9bcc",
+          "elapsed_ms": 720,
+          "event": "model_step",
+          "step": 1,
+          "tokens": 300,
+          "cost_rub": 0.0,
+          "purpose": "plan",
+          "usage": {
+            "prompt_tokens": 287,
+            "completion_tokens": 13,
+            "total_tokens": 300,
+            "estimated_tokens": false,
+            "cost_rub": 0.0,
+            "reference_cost_rub": 0.0,
+            "reference_rub_per_1000_tokens": 0.0,
+            "rub_per_1000_tokens": 0.0
+          },
+          "calls": [],
+          "decision_reason": "История запрошена как запасной вариант. Сначала нужно сравнить версии.",
+          "duration_ms": 713,
+          "result": "text",
+          "available": [],
+          "forced": null
+        },
+        {
+          "ts": "2026-12-13T21:20:59.768699+00:00",
+          "trace_id": "1d808afa9afe4f35bfa7170b808f9bcc",
+          "elapsed_ms": 721,
+          "event": "plan",
+          "step": 1,
+          "tokens": 0,
+          "cost_rub": 0,
+          "allowed": [
+            "compare"
+          ],
+          "valid": false,
+          "attempt": 1,
+          "replan": false,
+          "goal": null,
+          "steps": [],
+          "decision_reason": "Формат, цель или порядок шагов не соответствует разрешённым маршрутам."
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "goal": "Выбрать план",
+      "decision_reason": "Предыдущий ответ отклонён. Неверная цель, формат или порядок. Скопируй один объект allowed целиком, не сокращая steps. Запрошено сопоставление метрик сохранённых версий.",
+      "tokens": 264,
+      "cost_rub": 0.0,
+      "duration_ms": 414,
+      "events": [
+        {
+          "ts": "2026-12-13T21:21:00.181571+00:00",
+          "trace_id": "1d808afa9afe4f35bfa7170b808f9bcc",
+          "elapsed_ms": 1134,
+          "event": "model_step",
+          "step": 2,
+          "tokens": 264,
+          "cost_rub": 0.0,
+          "purpose": "plan",
+          "usage": {
+            "prompt_tokens": 250,
+            "completion_tokens": 14,
+            "total_tokens": 264,
+            "estimated_tokens": false,
+            "cost_rub": 0.0,
+            "reference_cost_rub": 0.0,
+            "reference_rub_per_1000_tokens": 0.0,
+            "rub_per_1000_tokens": 0.0
+          },
+          "calls": [],
+          "decision_reason": "Предыдущий ответ отклонён. Неверная цель, формат или порядок. Скопируй один объект allowed целиком, не сокращая steps.",
+          "duration_ms": 412,
+          "result": "text",
+          "available": [],
+          "forced": null
+        },
+        {
+          "ts": "2026-12-13T21:21:00.183317+00:00",
+          "trace_id": "1d808afa9afe4f35bfa7170b808f9bcc",
+          "elapsed_ms": 1135,
+          "event": "plan",
+          "step": 2,
+          "tokens": 0,
+          "cost_rub": 0,
+          "allowed": [
+            "compare"
+          ],
+          "valid": true,
+          "attempt": 2,
+          "replan": false,
+          "goal": "compare",
+          "steps": [
+            "compare_strategies"
+          ],
+          "decision_reason": "Запрошено сопоставление метрик сохранённых версий."
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "goal": "Сравнить версии",
+      "decision_reason": "В сессии сохранено версий — 1. Для запроса достаточно прочитать готовые расчёты.",
+      "tokens": 744,
+      "cost_rub": 0.0,
+      "duration_ms": 815,
+      "events": [
+        {
+          "ts": "2026-12-13T21:21:00.989167+00:00",
+          "trace_id": "1d808afa9afe4f35bfa7170b808f9bcc",
+          "elapsed_ms": 1941,
+          "event": "model_step",
+          "step": 3,
+          "tokens": 744,
+          "cost_rub": 0.0,
+          "purpose": "compare_strategies",
+          "usage": {
+            "prompt_tokens": 684,
+            "completion_tokens": 60,
+            "total_tokens": 744,
+            "estimated_tokens": false,
+            "cost_rub": 0.0,
+            "reference_cost_rub": 0.0,
+            "reference_rub_per_1000_tokens": 0.0,
+            "rub_per_1000_tokens": 0.0
+          },
+          "calls": [
+            "compare_strategies"
+          ],
+          "decision_reason": "В сессии сохранено версий — 1. Для запроса достаточно прочитать готовые расчёты.",
+          "duration_ms": 753,
+          "result": "tool_calls",
+          "available": [
+            "compare_strategies"
+          ],
+          "forced": "compare_strategies"
+        },
+        {
+          "ts": "2026-12-13T21:21:00.990332+00:00",
+          "trace_id": "1d808afa9afe4f35bfa7170b808f9bcc",
+          "elapsed_ms": 1942,
+          "event": "dispatch",
+          "step": 3,
+          "tokens": 0,
+          "cost_rub": 0,
+          "tool": "compare_strategies",
+          "origin": "forced",
+          "decision_reason": "Текущий шаг плана разрешает одну функцию. Аргументы прошли проверку."
+        },
+        {
+          "ts": "2026-12-13T21:21:00.998431+00:00",
+          "trace_id": "1d808afa9afe4f35bfa7170b808f9bcc",
+          "elapsed_ms": 1950,
+          "event": "tool_error",
+          "step": 3,
+          "tokens": 0,
+          "cost_rub": 0,
+          "duration_ms": 1,
+          "tool": "compare_strategies",
+          "args": {
+            "metric": "both",
+            "versions": [
+              1,
+              2
+            ]
+          },
+          "attempt": 1,
+          "error": {
+            "type": "validation",
+            "message": "Версия №2 отсутствует в этой сессии.",
+            "hint": "Посмотрите историю и уточните версию или параметры.",
+            "retryable": false
+          },
+          "will_retry": false,
+          "decision_reason": "Ошибка не допускает дальнейших технических повторов."
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "goal": "Пересмотреть план",
+      "decision_reason": "Сравнение вернуло ошибку валидации. Пользователь предусмотрел альтернативу с историей. Сохранённые расчёты доступны без повторного запуска.",
+      "tokens": 246,
+      "cost_rub": 0.0,
+      "duration_ms": 460,
+      "events": [
+        {
+          "ts": "2026-12-13T21:21:01.457676+00:00",
+          "trace_id": "1d808afa9afe4f35bfa7170b808f9bcc",
+          "elapsed_ms": 2410,
+          "event": "model_step",
+          "step": 4,
+          "tokens": 246,
+          "cost_rub": 0.0,
+          "purpose": "replan",
+          "usage": {
+            "prompt_tokens": 232,
+            "completion_tokens": 14,
+            "total_tokens": 246,
+            "estimated_tokens": false,
+            "cost_rub": 0.0,
+            "reference_cost_rub": 0.0,
+            "reference_rub_per_1000_tokens": 0.0,
+            "rub_per_1000_tokens": 0.0
+          },
+          "calls": [],
+          "decision_reason": "Сравнение вернуло ошибку валидации. Пользователь предусмотрел альтернативу с историей.",
+          "duration_ms": 458,
+          "result": "text",
+          "available": [],
+          "forced": null
+        },
+        {
+          "ts": "2026-12-13T21:21:01.458330+00:00",
+          "trace_id": "1d808afa9afe4f35bfa7170b808f9bcc",
+          "elapsed_ms": 2410,
+          "event": "plan",
+          "step": 4,
+          "tokens": 0,
+          "cost_rub": 0,
+          "allowed": [
+            "stop",
+            "history"
+          ],
+          "valid": true,
+          "attempt": 1,
+          "replan": true,
+          "goal": "history",
+          "steps": [
+            "get_strategy_history"
+          ],
+          "decision_reason": "Сохранённые расчёты доступны без повторного запуска."
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "goal": "Показать историю расчётов",
+      "decision_reason": "В сессии сохранено версий — 1. Для запроса достаточно прочитать готовые расчёты.",
+      "tokens": 731,
+      "cost_rub": 0.0,
+      "duration_ms": 621,
+      "events": [
+        {
+          "ts": "2026-12-13T21:21:02.076307+00:00",
+          "trace_id": "1d808afa9afe4f35bfa7170b808f9bcc",
+          "elapsed_ms": 3028,
+          "event": "model_step",
+          "step": 5,
+          "tokens": 731,
+          "cost_rub": 0.0,
+          "purpose": "get_strategy_history",
+          "usage": {
+            "prompt_tokens": 674,
+            "completion_tokens": 57,
+            "total_tokens": 731,
+            "estimated_tokens": false,
+            "cost_rub": 0.0,
+            "reference_cost_rub": 0.0,
+            "reference_rub_per_1000_tokens": 0.0,
+            "rub_per_1000_tokens": 0.0
+          },
+          "calls": [
+            "get_strategy_history"
+          ],
+          "decision_reason": "В сессии сохранено версий — 1. Для запроса достаточно прочитать готовые расчёты.",
+          "duration_ms": 607,
+          "result": "tool_calls",
+          "available": [
+            "get_strategy_history"
+          ],
+          "forced": "get_strategy_history"
+        },
+        {
+          "ts": "2026-12-13T21:21:02.077197+00:00",
+          "trace_id": "1d808afa9afe4f35bfa7170b808f9bcc",
+          "elapsed_ms": 3029,
+          "event": "dispatch",
+          "step": 5,
+          "tokens": 0,
+          "cost_rub": 0,
+          "tool": "get_strategy_history",
+          "origin": "forced",
+          "decision_reason": "Текущий шаг плана разрешает одну функцию. Аргументы прошли проверку."
+        },
+        {
+          "ts": "2026-12-13T21:21:02.078393+00:00",
+          "trace_id": "1d808afa9afe4f35bfa7170b808f9bcc",
+          "elapsed_ms": 3030,
+          "event": "tool_result",
+          "step": 5,
+          "tokens": 0,
+          "cost_rub": 0,
+          "duration_ms": 1,
+          "tool": "get_strategy_history",
+          "args": {
+            "before": 0,
+            "limit": 10
+          },
+          "attempt": 1,
+          "result_chars": 339,
+          "error": null,
+          "result": {
+            "status": "ok",
+            "versions": [
+              {
+                "version": 1,
+                "strategy": {
+                  "ticker": "SBER",
+                  "date_from": "2024-01-01",
+                  "date_to": "2025-12-31",
+                  "rules": null,
+                  "fast_window": 20,
+                  "slow_window": 50,
+                  "initial_capital_rub": 750000.0,
+                  "fee_bps": 7.0,
+                  "interval": 24
+                },
+                "total_return_pct": -2.6682,
+                "max_drawdown_pct": -15.5879,
+                "closed_trades": 7
+              }
+            ],
+            "total": 1
+          },
+          "decision_reason": "Инструмент завершил работу и вернул результат."
+        }
+      ]
+    }
+  ]
+}

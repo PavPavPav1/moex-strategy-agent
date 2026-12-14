@@ -1,0 +1,14 @@
+{
+  "scenarios": 15,
+  "runs": 15,
+  "passed": 15,
+  "pass_rate": 1.0,
+  "passed_all_repeats": 15,
+  "mean_seconds": 16.71,
+  "agent_tokens": 0,
+  "agent_cost_rub": 0.0,
+  "judge_count": 0,
+  "review_flags": 0,
+  "judge_errors": 0,
+  "mean_score": null
+}

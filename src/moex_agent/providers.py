@@ -1,3 +1,4 @@
+from .rules import label
 import json
 import os
 import uuid
@@ -20,6 +21,7 @@ class ToolCall:
 class ProviderResponse:
     content: Optional[str] = None
     tool_calls: Optional[List[ToolCall]] = None
+    usage: Optional[dict] = None
 
 
 class ProviderError(Exception):
@@ -43,6 +45,12 @@ class ScriptedProvider:
                     f"Бэктест не выполнен: {error['message']}. {error['hint']}. "
                     "Я не подставлял выдуманные котировки или метрики."
                 ))
+        if any(s["function"]["name"] == "walk_forward" for s in tools):
+            return ProviderResponse(tool_calls=[ToolCall("walk_forward", {}, "call_wfa")])
+        if session.strategy is None and session.versions:
+            from .memory import local_intent
+            name, args = local_intent(self.user_text, session.versions)
+            return ProviderResponse(tool_calls=[ToolCall(name, args, "call_context")])
         if session.strategy is None:
             return ProviderResponse(tool_calls=[ToolCall("formalize_strategy", {"text": self.user_text}, "call_formalize")])
         if session.result is None:
@@ -56,7 +64,7 @@ class ScriptedProvider:
         if session.news:
             news_note = f" Новости: совпадения найдены для {session.news['matched_moves']} из 5 движений; причинность не утверждается."
         return ProviderResponse(content=(
-            f"Готово. {result['strategy']['ticker']} SMA {result['strategy']['fast_window']}/{result['strategy']['slow_window']}: "
+            f"Готово. {result['strategy']['ticker']} {label(result['strategy'])}: "
             f"доходность {metrics['total_return_pct']:+.2f}%, buy & hold {benchmark['total_return_pct']:+.2f}%, "
             f"максимальная просадка {metrics['max_drawdown_pct']:.2f}%, закрытых сделок {metrics['closed_trades']}. "
             f"Независимая сверка: {result['crosscheck']['status']}, расхождение капитала ≤ "
@@ -85,8 +93,7 @@ class OpenAICompatibleProvider:
                 json={
                     "model": self.model,
                     "messages": messages,
-                    "tools": tools,
-                    "tool_choice": "auto",
+                    **({"tools": tools, "tool_choice": "auto"} if tools else {}),
                     "temperature": self.temperature,
                     "stream": False,
                     **self.token_limit,
@@ -94,7 +101,8 @@ class OpenAICompatibleProvider:
                 timeout=self.timeout,
             )
             response.raise_for_status()
-            message = response.json()["choices"][0]["message"]
+            payload = response.json()
+            message = payload["choices"][0]["message"]
         except (requests.RequestException, KeyError, IndexError, ValueError) as exc:
             raise ProviderError("LLM-провайдер вернул ошибку или непонятный ответ") from exc
         calls = []
@@ -104,4 +112,4 @@ class OpenAICompatibleProvider:
                 calls.append(ToolCall(raw["function"]["name"], arguments, raw.get("id", str(uuid.uuid4()))))
             except (KeyError, ValueError, TypeError) as exc:
                 raise ProviderError("Не удалось разобрать tool_call провайдера") from exc
-        return ProviderResponse(content=message.get("content"), tool_calls=calls)
+        return ProviderResponse(content=message.get("content"), tool_calls=calls, usage=payload.get("usage"))
